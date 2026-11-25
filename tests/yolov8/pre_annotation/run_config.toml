@@ -22,3 +22,17 @@ id = "@dataset_version"
 
 [input.model_version]
 id = "@model_version"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-yolov8-pre_annotation"
+source = "demo"
+source_version_id = "01a1c693-4ca6-7418-9b9d-e55477c7716c"  # Safety - PPE Detection
+
+[ci_fixture.model]
+name = "ci-yolov8-objectdetection"
+version = "YoloV8-m"
+source = "test"
+source_version_id = "0196a0ec-e802-775f-818a-4d3482f31d31"

@@ -13,3 +13,11 @@ ratio_val = 0.25
 
 [input.dataset_version]
 id = "@dataset_version"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-split_train_test_val"
+source = "demo"
+source_version_id = "01a1c692-f4a2-7179-8ac9-f125a6e820e9"  # Safety - PPE Detection

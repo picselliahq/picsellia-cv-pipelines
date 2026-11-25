@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""Render a test run_config.toml by resolving its `@placeholders` to Picsellia_CI ids.
+"""Render a test run_config.toml for the CLI: resolve its `@placeholders` and drop `[ci_fixture]`.
 
-The run_configs under `tests/` hold no hard-coded UUIDs. They hold placeholders
-that are resolved here, by NAME, in the CI organization (fixtures created by
-`scripts/provision_ci_org.py --apply`). The fixture name is the path of the test
-folder under `tests/`, e.g. `yolov8/pre_annotation`:
+Each `tests/<pipeline>/run_config.toml` describes its own CI fixture in a `[ci_fixture]`
+section (see scripts/provision_ci_org.py). Its inputs refer to the fixture with
+placeholders, resolved here BY NAME in the CI organization (no UUID, no lock file):
 
-    "@dataset_version"  -> version `dataset_version_name` of the dataset `fixtures.<name>.dataset`
-    "@model_version"    -> version `fixtures.<name>.model_version` of the model `fixtures.<name>.model`
-    "@datalake"         -> datalake `org.datalake`
+    "@dataset_version"        -> version `dataset_version_name` of the dataset `ci_fixture.datasets.main.name`
+    "@dataset_version:<role>" -> same, for `ci_fixture.datasets.<role>`
+    "@model_version"          -> version `ci_fixture.model.version` of the model `ci_fixture.model.name`
+    "@datalake"               -> datalake `org.datalake` (tests/ci_org.toml)
 
-There is no lock file to maintain: provisioning a fixture is enough.
+The rendered file (without the `[ci_fixture]` tables) is what `pxl-pipeline test` receives.
+The organization of the CLI comes from its login context (`pxl-pipeline login`).
 
 The token is read from the `PXL_API_TOKEN` environment variable (scripts/test_pipelines.sh
-sets it from `--token`). The organization defaults to `[org].name` of the manifest.
-`pxl-pipeline test` itself takes the organization from the login context.
+sets it from `--token`). The organization defaults to `[org].name` of tests/ci_org.toml.
 
-Exit codes: 0 rendered, 3 fixture intentionally not tested (on hold, or flagged `todo`
-and not provisioned yet; the reason is printed), 1 error (fixture missing, ...).
+Exit codes: 0 rendered, 3 test intentionally not run (`ci_fixture.skip`, or `ci_fixture.todo`
+and fixture not provisioned yet; the reason is printed), 1 error (fixture missing, ...).
 
 Usage:
-    PXL_API_TOKEN=... python3 scripts/render_run_config.py --fixture yolov8/pre_annotation \
-        --config tests/yolov8/pre_annotation/run_config.toml --out /tmp/run_config.toml
+    PXL_API_TOKEN=... python3 scripts/render_run_config.py --fixture mask_cropper \
+        --config tests/mask_cropper/run_config.toml --out /tmp/run_config.toml
 """
 
 from __future__ import annotations
@@ -35,7 +35,9 @@ from pathlib import Path
 import tomllib
 
 REPO = Path(__file__).resolve().parent.parent
-PLACEHOLDER_RE = re.compile(r'"@([A-Za-z_]+)"')
+PLACEHOLDER_RE = re.compile(r'"@([A-Za-z_]+)(?::([A-Za-z_0-9]+))?"')
+HEADER_RE = re.compile(r"^\s*\[\[?\s*([^\[\]]+?)\s*\]\]?\s*(?:#.*)?$")
+SECTION = "ci_fixture"
 SKIP = 3
 
 
@@ -43,77 +45,87 @@ class FixtureNotFoundError(Exception):
     """The fixture is not provisioned in the CI organization."""
 
 
-def lookup(kind: str, fixture: str, fx: dict, org: dict, client) -> str:
+def strip_ci_fixture(text: str) -> str:
+    """Remove every `[ci_fixture...]` table from a TOML text, keeping the rest untouched."""
+    out: list[str] = []
+    skipping = False
+    for line in text.splitlines(keepends=True):
+        header = HEADER_RE.match(line)
+        if header:
+            skipping = header.group(1).split(".")[0].strip() == SECTION
+        if not skipping:
+            out.append(line)
+    return "".join(out)
+
+
+def lookup(
+    kind: str, role: str | None, fixture: str, fx: dict, org: dict, client
+) -> str:
     """Return the id behind a placeholder, looked up by name with `client`."""
     from picsellia.exceptions import ResourceNotFoundError
 
+    label = f"@{kind}{':' + role if role else ''}"
     try:
         if kind == "dataset_version":
-            return str(
-                client.get_dataset(fx["dataset"])
-                .get_version(org["dataset_version_name"])
-                .id
-            )
+            name = fx["datasets"][role or "main"]["name"]
+            version = client.get_dataset(name).get_version(org["dataset_version_name"])
+            return str(version.id)
         if kind == "model_version":
-            return str(
-                client.get_model(fx["model"]).get_version(fx["model_version"]).id
-            )
+            model = fx["model"]
+            return str(client.get_model(model["name"]).get_version(model["version"]).id)
         if kind == "datalake":
             return str(client.get_datalake(name=org["datalake"]).id)
     except KeyError as e:
         raise ValueError(
-            f"@{kind}: the fixture {fixture!r} has no {e} in the manifest"
+            f"{label}: [ci_fixture] of {fixture!r} has no {e} entry"
         ) from e
     except ResourceNotFoundError as e:
         raise FixtureNotFoundError(
-            f"@{kind} of {fixture!r} was not found in the CI organization ({e})"
+            f"{label} of {fixture!r} was not found in the CI organization ({e})"
         ) from e
     raise ValueError(f"unknown placeholder @{kind}")
 
 
 def render(text: str, fixture: str, fx: dict, org: dict, client) -> str:
-    cache: dict[str, str] = {}
+    cache: dict[tuple[str, str | None], str] = {}
 
     def resolve(match: re.Match) -> str:
-        kind = match.group(1)
-        if kind not in cache:
-            cache[kind] = lookup(kind, fixture, fx, org, client)
-        return f'"{cache[kind]}"'
+        key = (match.group(1), match.group(2))
+        if key not in cache:
+            cache[key] = lookup(key[0], key[1], fixture, fx, org, client)
+        return f'"{cache[key]}"'
 
     return PLACEHOLDER_RE.sub(resolve, text)
 
 
-def main() -> int:
+def main() -> int:  # noqa: C901 - linear CLI flow
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    ap.add_argument(
-        "--fixture", required=True, help="fixture name, e.g. yolov8/pre_annotation"
-    )
+    ap.add_argument("--fixture", required=True, help="test name, e.g. mask_cropper")
     ap.add_argument("--config", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--manifest", type=Path, default=REPO / "tests/fixtures.toml")
+    ap.add_argument("--org-file", type=Path, default=REPO / "tests/ci_org.toml")
     ap.add_argument(
-        "--organization", help="CI organization (default: [org].name of the manifest)"
+        "--organization", help="CI organization (default: [org].name of the org file)"
     )
     args = ap.parse_args()
 
-    manifest = tomllib.loads(args.manifest.read_text())
-    org = manifest["org"]
-    if args.fixture in manifest.get("skipped", {}):
-        print(f"skipped: {manifest['skipped'][args.fixture]['reason']}")
-        return SKIP
-    if args.fixture not in manifest.get("fixtures", {}):
-        print(
-            f"error: '{args.fixture}' is not declared in {args.manifest.name}",
-            file=sys.stderr,
-        )
-        return 1
-    fx = manifest["fixtures"][args.fixture]
-
+    org = tomllib.loads(args.org_file.read_text())["org"]
     text = args.config.read_text()
-    rendered = text
-    if PLACEHOLDER_RE.search(text):
+    fx = tomllib.loads(text).get(SECTION)
+    if fx and "skip" in fx:
+        print(f"skipped: {fx['skip']}")
+        return SKIP
+
+    rendered = strip_ci_fixture(text)
+    if PLACEHOLDER_RE.search(rendered):
+        if fx is None:
+            print(
+                f"error: {args.config.name} uses @placeholders but has no [{SECTION}] section",
+                file=sys.stderr,
+            )
+            return 1
         token = os.environ.get("PXL_API_TOKEN")
         if not token:
             print(
@@ -129,8 +141,7 @@ def main() -> int:
                 organization_name=args.organization or org["name"],
                 host=org["host"],
             )
-            rendered = render(text, args.fixture, fx, org, client)
-            tomllib.loads(rendered)  # the result must stay valid TOML
+            rendered = render(rendered, args.fixture, fx, org, client)
         except FixtureNotFoundError as e:
             if "todo" in fx:
                 print(f"skipped: not provisioned in Picsellia_CI ({fx['todo']})")
@@ -140,9 +151,14 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 1
-        except Exception as e:  # noqa: BLE001 - report any API / TOML error as a failed render
+        except Exception as e:  # noqa: BLE001 - report any API error as a failed render
             print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
             return 1
+    try:
+        tomllib.loads(rendered)  # the result must stay valid TOML
+    except tomllib.TOMLDecodeError as e:
+        print(f"error: rendered config is not valid TOML ({e})", file=sys.stderr)
+        return 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(rendered)
     return 0

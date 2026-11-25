@@ -15,3 +15,17 @@ project_name = "dinov2"
 
 [hyperparameters]
 epochs = 3
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-dinov2-training"
+source = "demo"
+source_version_id = "01a1c678-fe97-7700-8a1e-345a66408e4c"  # Healthcare - Brain MRI Scans
+
+[ci_fixture.model]
+name = "ci-dinov2"
+version = "v1"
+source = "test"
+source_version_id = "0199c8a5-fc0f-70f7-96b9-146f7f661adb"

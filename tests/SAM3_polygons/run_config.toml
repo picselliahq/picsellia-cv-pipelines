@@ -14,3 +14,11 @@ id = "@dataset_version"
 
 [inputs]
 text_prompt = "car,person,bicycle"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-SAM3_polygons"
+source = "demo"
+source_version_id = "01a1c656-6b8c-7063-9668-5f4dce06bb44"  # Forestry - Wood Log Segmentation

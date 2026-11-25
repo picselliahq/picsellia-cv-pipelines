@@ -14,3 +14,13 @@ id = "@dataset_version"
 # keyframes come from video annotations, which the CI fixture videos do not have
 extract_only_keyframes = false
 extract_every_n_frames = 50
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-convert_videos_to_frames"
+source = "demo"
+source_version_id = "01a1c647-9445-7111-ad54-68bbf5f7699d"  # Logistics - Port Spreader
+max_images = 2
+annotations = false

@@ -10,3 +10,13 @@ frames_per_segment = "50"
 
 [input.dataset_version]
 id = "@dataset_version"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-split_video"
+source = "demo"
+source_version_id = "01a1c647-ece1-73dc-93f9-5ef7e071be9e"  # Logistics - Port Spreader
+max_images = 2
+annotations = false

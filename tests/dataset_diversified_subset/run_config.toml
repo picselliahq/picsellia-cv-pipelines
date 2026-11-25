@@ -16,3 +16,11 @@ seed = 0
 with_annotations = true
 with_tags = true
 
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+todo = "needs image embeddings already computed on the platform; SDK can check but not trigger it"
+
+[ci_fixture.datasets.main]
+name = "ci-dataset_diversified_subset"
+source = "demo"
+source_version_id = "01a1d084-7eda-7484-8bd1-8cf63e682c9a"  # Safety - PPE Detection

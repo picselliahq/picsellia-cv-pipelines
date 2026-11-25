@@ -12,3 +12,17 @@ id = "@model_version"
 [output.experiment]
 name = "test-sam-2"
 project_name = "test-sam-2"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-sam_2"
+source = "demo"
+source_version_id = "01a1c657-279c-7066-86cf-df220a87fcfe"  # Forestry - Wood Log Segmentation
+
+[ci_fixture.model]
+name = "ci-sam2"
+version = "v1"
+source = "test"
+source_version_id = "01993342-52b8-77d5-a77d-118bcb960d6c"

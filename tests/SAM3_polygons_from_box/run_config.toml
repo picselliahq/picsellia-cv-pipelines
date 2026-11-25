@@ -15,3 +15,11 @@ annotation_mode = "replace"
 
 [input.dataset_version]
 id = "@dataset_version"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-SAM3_polygons_from_box"
+source = "demo"
+source_version_id = "01a1c681-18c4-775a-a778-558600be5aad"  # Maritime - Ship Recognition

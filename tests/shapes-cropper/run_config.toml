@@ -14,3 +14,11 @@ id = "@dataset_version"
 datalake = "@datalake"
 label_name_to_extract = "strawberry,strawberry-fruit"
 target_version_name = "test-cropped"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-shapes-cropper"
+source = "demo"
+source_version_id = "01a1c675-3f1c-7596-b465-e7cded35d2b6"  # Agriculture - Strawberry Harvest

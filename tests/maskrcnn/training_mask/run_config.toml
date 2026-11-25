@@ -24,3 +24,17 @@ momentum = 0.9
 lr_scheduler_step_size = 5
 lr_scheduler_gamma = 0.1
 transfer_learning = true
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-maskrcnn-training_mask"
+source = "demo"
+source_version_id = "01a1cf80-5375-77c6-aae3-9fb9836e67f1"  # Environment - Land Cover Segmentation
+
+[ci_fixture.model]
+name = "ci-mask-rcnn"
+version = "pre-trained"
+source = "test"
+source_version_id = "019c04b7-dbc4-76ed-b46e-e39144a1029a"

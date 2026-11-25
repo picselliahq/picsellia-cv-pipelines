@@ -14,3 +14,11 @@ id = "@dataset_version"
 
 [inputs]
 text_prompt = "car,person,bicycle"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-SAM3_Bbox"
+source = "demo"
+source_version_id = "01a1ca15-017a-70a3-8ddc-b1282ae5bee4"  # Smart City - Urban Traffic

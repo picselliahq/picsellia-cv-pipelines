@@ -25,3 +25,17 @@ evaluation_batch_size = 8
 
 [export_parameters]
 enable_dynamic_axis = false
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-yoloX-training"
+source = "demo"
+source_version_id = "01a1ca14-a24b-7584-a244-89bb1c9c6070"  # Smart City - Urban Traffic
+
+[ci_fixture.model]
+name = "ci-yolox"
+version = "YoloX-x"
+source = "test"
+source_version_id = "0196a0f3-37f5-7b20-9f22-c3445452aeba"

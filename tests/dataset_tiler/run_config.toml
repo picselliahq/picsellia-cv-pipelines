@@ -22,3 +22,11 @@ data_tag = "processed"
 tile_height = 240
 tile_width = 240
 tiling_mode = "CONSTANT"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-dataset_tiler"
+source = "demo"
+source_version_id = "01a1c5e9-bbfb-76ba-b27f-02283c4bac2e"  # Aerial - DOTA Tiles

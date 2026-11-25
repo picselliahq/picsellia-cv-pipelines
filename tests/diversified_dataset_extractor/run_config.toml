@@ -14,3 +14,12 @@ id = "@dataset_version"
 
 [output.dataset_version]
 name = "test_diversified_dataset_extractor"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+todo = "needs image embeddings already computed on the platform; SDK can check but not trigger it"
+
+[ci_fixture.datasets.main]
+name = "ci-diversified_dataset_extractor"
+source = "demo"
+source_version_id = "01a1ca13-a629-7601-94d9-ada9ffa1fead"  # Smart City - Urban Traffic

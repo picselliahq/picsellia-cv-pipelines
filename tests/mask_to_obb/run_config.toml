@@ -12,3 +12,11 @@ name = "test_mask_to_obb"
 [parameters]
 datalake = "default"
 data_tag = "processed"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-mask_to_obb"
+source = "demo"
+source_version_id = "01a1c657-8043-7040-b969-f8991907124a"  # Forestry - Wood Log Segmentation

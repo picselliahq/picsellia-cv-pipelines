@@ -18,3 +18,18 @@ id = "@model_version"
 [output.experiment]
 name = "yolov8_obb_exp2"
 project_name = "test_models"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+todo = "check that DOTA versions hold oriented boxes (or polygons); otherwise pick another source"
+
+[ci_fixture.datasets.main]
+name = "ci-YOLOv8_OBB-training"
+source = "demo"
+source_version_id = "01a1c630-799e-72a0-8d07-e75b46878f23"  # Aerial - DOTA Tiles
+
+[ci_fixture.model]
+name = "ci-yolov8-obb"
+version = "v1"
+source = "test"
+source_version_id = "019e6375-9c01-73dd-ab79-260217706785"

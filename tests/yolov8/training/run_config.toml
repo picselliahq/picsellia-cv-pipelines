@@ -25,3 +25,17 @@ id = "@model_version"
 [output.experiment]
 name = "yolov8_exp1"
 project_name = "test_models"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-yolov8-training"
+source = "demo"
+source_version_id = "01a1c693-a543-740b-9b18-7f1f59c037cc"  # Safety - PPE Detection
+
+[ci_fixture.model]
+name = "ci-yolov8"
+version = "v1"
+source = "test"
+source_version_id = "019ba344-faad-70ba-8700-a541bf48ae19"

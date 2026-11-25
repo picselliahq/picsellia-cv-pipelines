@@ -10,3 +10,17 @@ id = "@model_version"
 [parameters]
 box_threshold = 0.35
 text_threshold = 0.25
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-grounding_dino"
+source = "demo"
+source_version_id = "01a1c681-cd1a-77a4-b48a-aa59f6c5fe81"  # Maritime - Ship Recognition
+
+[ci_fixture.model]
+name = "ci-groundingdino"
+version = "GroundingDINO_SwinT_OGC"
+source = "test"
+source_version_id = "01976345-2213-746c-9799-0db012ba2330"

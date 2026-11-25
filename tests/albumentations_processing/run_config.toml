@@ -19,3 +19,11 @@ id = "@dataset_version"
 [inputs]
 datalake = "@datalake"
 target_version_name = "test_albumentations_processing"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-albumentations_processing"
+source = "demo"
+source_version_id = "01a1c68f-329a-7472-a7e7-ca3760672548"  # Manufacturing - PCB Components

@@ -67,7 +67,7 @@ while IFS= read -r line; do
     if [[ "$file" == tests/* ]]; then
       rel="${file#tests/}"         # ex: "yolov8/pre_annotation/run_config.toml" ou "rt_detr/run_config.toml"
 
-      # Files directly under tests/ (fixtures.toml, fixtures.lock.toml, ...) are
+      # Files directly under tests/ (ci_org.toml, ...) are
       # shared CI fixtures, not a pipeline.
       [[ "$rel" != */* ]] && continue
 

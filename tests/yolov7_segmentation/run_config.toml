@@ -41,3 +41,17 @@ warmup_epochs = 3.0
 warmup_momentum = 0.8
 weight_decay = 0.0005
 export_format = "onnx"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-yolov7_segmentation"
+source = "demo"
+source_version_id = "01a1c67d-6093-7194-8781-c436c52cbb1b"  # Infrastructure - Crack Detection
+
+[ci_fixture.model]
+name = "ci-yolov7"
+version = "yolov7-segmentation"
+source = "test"
+source_version_id = "01936972-fe78-706a-8b15-967a78737a11"

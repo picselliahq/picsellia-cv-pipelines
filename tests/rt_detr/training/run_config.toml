@@ -12,3 +12,17 @@ id = "@model_version"
 [output.experiment]
 name = "rt_detr_exp1"
 project_name = "test_models"
+
+# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
+[ci_fixture]
+
+[ci_fixture.datasets.main]
+name = "ci-rt_detr-training"
+source = "demo"
+source_version_id = "01a1c681-7349-76c7-a4ef-3050f2016aa2"  # Maritime - Ship Recognition
+
+[ci_fixture.model]
+name = "ci-rt-detr"
+version = "v1"
+source = "test"
+source_version_id = "0199de21-e8a5-7cd7-91dc-1f2d6bde3528"
