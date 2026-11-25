@@ -1,3 +1,4 @@
+# ci-skip: no OCR dataset available yet (on hold)
 override_outputs = true
 
 [job]
@@ -16,7 +17,3 @@ id = "0190828c-db20-7243-b321-2c9c66424ee7"
 [output.experiment]
 name = "test-paddle-ocr"
 project_name = "test-paddle-ocr"
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-skip = "no OCR dataset available yet (on hold)"

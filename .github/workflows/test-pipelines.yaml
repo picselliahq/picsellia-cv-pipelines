@@ -7,7 +7,7 @@ on:
 
 env:
   # Tests run against the dedicated CI org (fixtures provisioned by
-  # scripts/provision_ci_org.py). The deploy jobs below still target test-account.
+  # scripts/copy_to_ci_org.py). The deploy jobs below still target test-account.
   ORGANIZATION: Picsellia_CI
   ENVIRONMENT: STAGING
 

@@ -4,25 +4,19 @@ override_outputs = true
 type = "TRAINING"
 
 [input.train_dataset_version]
-id = "@dataset_version"
+id = "01a1f44b-3f3d-7410-8c75-1d0e5742c836"
+name = "fixture-v1"
+origin_name = "ci-rt_detr-training"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44b-3ed9-7712-b77e-5be4fed11fd2/version/01a1f44b-3f3d-7410-8c75-1d0e5742c836/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Maritime - Ship Recognition), source version 01a1c681-7349-76c7-a4ef-3050f2016aa2
 
 [input.model_version]
-id = "@model_version"
+id = "01a1f44b-577d-730f-ac9a-0d5bf074386d"
+name = "v1"
+origin_name = "ci-rt-detr"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/model/01a1f44b-56f3-701d-84bc-3b1fb0101b03/version/01a1f44b-577d-730f-ac9a-0d5bf074386d"
+# copied from test-account, source version 0199de21-e8a5-7cd7-91dc-1f2d6bde3528
 
 [output.experiment]
 name = "rt_detr_exp1"
 project_name = "test_models"
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-rt_detr-training"
-source = "demo"
-source_version_id = "01a1c681-7349-76c7-a4ef-3050f2016aa2"  # Maritime - Ship Recognition
-
-[ci_fixture.model]
-name = "ci-rt-detr"
-version = "v1"
-source = "test"
-source_version_id = "0199de21-e8a5-7cd7-91dc-1f2d6bde3528"

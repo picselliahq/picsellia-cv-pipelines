@@ -1,3 +1,4 @@
+# ci-skip: needs image embeddings already computed on the platform; SDK can check but not trigger it (objects below live in test-account)
 override_outputs = true
 
 [job]
@@ -9,18 +10,13 @@ algorithm = "fps"
 n_samples = "50"
 
 [input.dataset_version]
-id = "@dataset_version"
+id = "0189df3b-3e0e-7977-847a-b152c539b4cd"
 
 [parameters]
 seed = 0
 with_annotations = true
 with_tags = true
 
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-todo = "needs image embeddings already computed on the platform; SDK can check but not trigger it"
-
-[ci_fixture.datasets.main]
-name = "ci-dataset_diversified_subset"
-source = "demo"
-source_version_id = "01a1d084-7eda-7484-8bd1-8cf63e682c9a"  # Safety - PPE Detection
+[auth]
+organization_name = "test-account"
+env = "STAGING"

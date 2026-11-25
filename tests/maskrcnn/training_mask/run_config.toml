@@ -1,13 +1,19 @@
+# ci-skip: not provisioned in Picsellia_CI yet (see the TODO comments below)
 override_outputs = true
 
 [job]
 type = "TRAINING"
 
 [input.train_dataset_version]
-id = "@dataset_version"
+# TODO: copy a MASK (RLE) dataset version into Picsellia_CI and paste its block here, e.g.
+#   scripts/copy_to_ci_org.py dataset --source demo --id 01a1cf80-5375-77c6-aae3-9fb9836e67f1 --name ci-maskrcnn-training_mask --apply
+#   (source: Demo-Account "Environment - Land Cover Segmentation", the only MASK dataset there)
+id = "TODO"
 
 [input.model_version]
-id = "@model_version"
+# TODO: same base weights as maskrcnn/training (only used as checkpoint-latest), e.g.
+#   scripts/copy_to_ci_org.py model --source test --id 019c04b7-dbc4-76ed-b46e-e39144a1029a --name ci-mask-rcnn --version pre-trained --apply
+id = "TODO"
 
 [output.experiment]
 name = "test-1"
@@ -24,17 +30,3 @@ momentum = 0.9
 lr_scheduler_step_size = 5
 lr_scheduler_gamma = 0.1
 transfer_learning = true
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-maskrcnn-training_mask"
-source = "demo"
-source_version_id = "01a1cf80-5375-77c6-aae3-9fb9836e67f1"  # Environment - Land Cover Segmentation
-
-[ci_fixture.model]
-name = "ci-mask-rcnn"
-version = "pre-trained"
-source = "test"
-source_version_id = "019c04b7-dbc4-76ed-b46e-e39144a1029a"

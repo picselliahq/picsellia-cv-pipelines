@@ -10,15 +10,11 @@ deduplication_strategy = "keep_smaller"
 annotation_mode = "concatenate"
 
 [input.dataset_version]
-id = "@dataset_version"
+id = "01a1f44d-7933-7117-bb86-35f61272b94a"
+name = "fixture-v1"
+origin_name = "ci-SAM3_polygons"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44d-78ce-7228-ba03-2fa00b8a843a/version/01a1f44d-7933-7117-bb86-35f61272b94a/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Forestry - Wood Log Segmentation), source version 01a1c656-6b8c-7063-9668-5f4dce06bb44
 
 [inputs]
 text_prompt = "car,person,bicycle"
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-SAM3_polygons"
-source = "demo"
-source_version_id = "01a1c656-6b8c-7063-9668-5f4dce06bb44"  # Forestry - Wood Log Segmentation

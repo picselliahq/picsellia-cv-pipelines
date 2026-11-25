@@ -5,22 +5,16 @@ type = "DATASET_VERSION_CREATION"
 
 [inputs]
 output_dataset_version_name = "Video_frames"
-datalake = "@datalake"
+datalake = "01a1ef8d-f022-72ee-bcd3-39c00701804e"  # default datalake of Picsellia_CI
 
 [input.dataset_version]
-id = "@dataset_version"
+id = "01a1f44f-1b8d-77e9-9d9a-8e8c48d5e5bf"
+name = "fixture-v1"
+origin_name = "ci-convert_videos_to_frames"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44f-1b29-7506-86ba-7a1216607eac/version/01a1f44f-1b8d-77e9-9d9a-8e8c48d5e5bf/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Logistics - Port Spreader), source version 01a1c647-9445-7111-ad54-68bbf5f7699d
 
 [parameters]
 # keyframes come from video annotations, which the CI fixture videos do not have
 extract_only_keyframes = false
 extract_every_n_frames = 50
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-convert_videos_to_frames"
-source = "demo"
-source_version_id = "01a1c647-9445-7111-ad54-68bbf5f7699d"  # Logistics - Port Spreader
-max_images = 2
-annotations = false

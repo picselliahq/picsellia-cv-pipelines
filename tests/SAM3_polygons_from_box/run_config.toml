@@ -14,12 +14,8 @@ fallback_to_bbox_polygon = true
 annotation_mode = "replace"
 
 [input.dataset_version]
-id = "@dataset_version"
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-SAM3_polygons_from_box"
-source = "demo"
-source_version_id = "01a1c681-18c4-775a-a778-558600be5aad"  # Maritime - Ship Recognition
+id = "01a1f44b-f63d-7179-935f-e7727ddd3d47"
+name = "fixture-v1"
+origin_name = "ci-SAM3_polygons_from_box"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44b-f599-76ad-af9e-005852adb318/version/01a1f44b-f63d-7179-935f-e7727ddd3d47/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Maritime - Ship Recognition), source version 01a1c681-18c4-775a-a778-558600be5aad

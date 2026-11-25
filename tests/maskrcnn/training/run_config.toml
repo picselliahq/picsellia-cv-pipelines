@@ -4,10 +4,18 @@ override_outputs = true
 type = "TRAINING"
 
 [input.train_dataset_version]
-id = "@dataset_version"
+id = "01a1f44c-867e-74f8-9255-4a62038f0326"
+name = "fixture-v1"
+origin_name = "ci-maskrcnn-training"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44c-8611-77a2-ab38-0cc1a1eac136/version/01a1f44c-867e-74f8-9255-4a62038f0326/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Agriculture - Strawberry Harvest), source version 01a1c674-e830-7049-a842-686bbf2f6dac
 
 [input.model_version]
-id = "@model_version"
+id = "01a1f44c-9b50-743a-8120-11fe8b8fc7d1"
+name = "pre-trained"
+origin_name = "ci-mask-rcnn"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/model/01a1f44c-9adf-7565-903b-387a5258c452/version/01a1f44c-9b50-743a-8120-11fe8b8fc7d1"
+# copied from test-account, source version 019c04b7-dbc4-76ed-b46e-e39144a1029a
 
 [output.experiment]
 name = "test-1"
@@ -24,17 +32,3 @@ momentum = 0.9
 lr_scheduler_step_size = 5
 lr_scheduler_gamma = 0.1
 transfer_learning = true
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-maskrcnn-training"
-source = "demo"
-source_version_id = "01a1c674-e830-7049-a842-686bbf2f6dac"  # Agriculture - Strawberry Harvest
-
-[ci_fixture.model]
-name = "ci-mask-rcnn"
-version = "pre-trained"
-source = "test"
-source_version_id = "019c04b7-dbc4-76ed-b46e-e39144a1029a"

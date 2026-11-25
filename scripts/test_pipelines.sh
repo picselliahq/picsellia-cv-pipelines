@@ -13,10 +13,8 @@ set -euo pipefail
 #   scripts/test_pipelines.sh --pipeline yolov8/pre_annotation \
 #       --organization Picsellia_CI --env STAGING --token "$PXL_API_TOKEN" --report
 #
-# The run_configs under tests/ hold @placeholders (dataset / model / datalake)
-# that are resolved, by name, to the Picsellia_CI fixtures just before each
-# test, see scripts/render_run_config.py. This needs a token (--token or
-# PXL_API_TOKEN) to look the fixtures up.
+# A run_config that contains a line "# ci-skip: <reason>" is skipped (shown as ⏭️, not
+# a failure): the objects it points to are not provisioned in Picsellia_CI yet.
 # ---------------------------------------------------------------------------
 
 command -v pxl-pipeline >/dev/null || { echo "❌ 'pxl-pipeline' not found in PATH"; exit 1; }
@@ -102,30 +100,14 @@ run_pipeline_test() {
   echo "─────────────────────────────────────────────"
   echo
 
-  # Resolve the @placeholders of the run_config to the Picsellia_CI fixture ids.
-  # exit 3 = fixture intentionally not tested (on hold / not provisioned yet).
-  local RENDERED_DIR RENDERED_CONFIG render_status render_msg
-  RENDERED_DIR="$(mktemp -d)"
-  RENDERED_CONFIG="$RENDERED_DIR/run_config.toml"
-  set +e
-  render_msg="$(PXL_API_TOKEN="$TOKEN" python3 "$BASE_DIR/scripts/render_run_config.py" \
-    --fixture "$DISPLAY_NAME" --config "$RUN_CONFIG" --out "$RENDERED_CONFIG" \
-    --organization "$ORGANIZATION")"
-  render_status=$?
-  set -e
-  if [[ $render_status -eq 3 ]]; then
-    echo "⏭️  $DISPLAY_NAME: $render_msg"
-    RESULTS+=("⏭️ $DISPLAY_NAME ($render_msg)")
-    rm -rf "$RENDERED_DIR"
-    return
-  elif [[ $render_status -ne 0 ]]; then
-    echo "❌ Could not render the run_config of $DISPLAY_NAME"
-    RESULTS+=("❌ $DISPLAY_NAME (render run_config)")
-    ANY_FAILURE=true
-    rm -rf "$RENDERED_DIR"
+  # Opt-out marker: "# ci-skip: <reason>" in the run_config.
+  local skip_reason
+  skip_reason="$(sed -n 's/^# ci-skip: *//p' "$RUN_CONFIG" | head -n 1)"
+  if [[ -n "$skip_reason" ]]; then
+    echo "⏭️  $DISPLAY_NAME: skipped ($skip_reason)"
+    RESULTS+=("⏭️ $DISPLAY_NAME (skipped: $skip_reason)")
     return
   fi
-  RUN_CONFIG="$RENDERED_CONFIG"
 
   pushd "$PIPELINE_DIR" >/dev/null || {
     echo "⚠️  Failed to cd into $PIPELINE_DIR, skipping $DISPLAY_NAME"
@@ -190,7 +172,6 @@ run_pipeline_test() {
     ANY_FAILURE=true
   fi
 
-  rm -rf "$RENDERED_DIR"
   popd >/dev/null
 }
 

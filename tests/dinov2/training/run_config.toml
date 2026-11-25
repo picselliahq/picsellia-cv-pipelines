@@ -4,10 +4,18 @@ override_outputs = true
 type = "TRAINING"
 
 [input.train_dataset_version]
-id = "@dataset_version"
+id = "01a1f44f-074f-755e-a4ab-1257d13be0dc"
+name = "fixture-v1"
+origin_name = "ci-dinov2-training"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44f-06db-7300-a1be-e84e264ff697/version/01a1f44f-074f-755e-a4ab-1257d13be0dc/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Healthcare - Brain MRI Scans), source version 01a1c678-fe97-7700-8a1e-345a66408e4c
 
 [input.model_version]
-id = "@model_version"
+id = "01a1f44f-19bd-71b9-b657-f7642869f9f2"
+name = "v1"
+origin_name = "ci-dinov2"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/model/01a1f44f-193e-7719-a245-4cc7bd9c6062/version/01a1f44f-19bd-71b9-b657-f7642869f9f2"
+# copied from test-account, source version 0199c8a5-fc0f-70f7-96b9-146f7f661adb
 
 [output.experiment]
 name = "dinov2_exp2"
@@ -15,17 +23,3 @@ project_name = "dinov2"
 
 [hyperparameters]
 epochs = 3
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-dinov2-training"
-source = "demo"
-source_version_id = "01a1c678-fe97-7700-8a1e-345a66408e4c"  # Healthcare - Brain MRI Scans
-
-[ci_fixture.model]
-name = "ci-dinov2"
-version = "v1"
-source = "test"
-source_version_id = "0199c8a5-fc0f-70f7-96b9-146f7f661adb"

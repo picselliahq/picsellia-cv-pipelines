@@ -4,10 +4,18 @@ override_outputs = true
 type = "TRAINING"
 
 [input.train_dataset_version]
-id = "@dataset_version"
+id = "01a1f44c-9d48-763b-8cfe-e4c731d9645b"
+name = "fixture-v1"
+origin_name = "ci-yolov7_segmentation"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44c-9ce8-74b6-a671-acbd537d5879/version/01a1f44c-9d48-763b-8cfe-e4c731d9645b/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Infrastructure - Crack Detection), source version 01a1c67d-6093-7194-8781-c436c52cbb1b
 
 [input.model_version]
-id = "@model_version"
+id = "01a1f44c-af1b-729c-aa84-91721306f172"
+name = "yolov7-segmentation"
+origin_name = "ci-yolov7"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/model/01a1f44c-aea4-70b0-9abe-b155b234917d/version/01a1f44c-af1b-729c-aa84-91721306f172"
+# copied from test-account, source version 01936972-fe78-706a-8b15-967a78737a11
 
 [output.experiment]
 name = "test-1"
@@ -41,17 +49,3 @@ warmup_epochs = 3.0
 warmup_momentum = 0.8
 weight_decay = 0.0005
 export_format = "onnx"
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-yolov7_segmentation"
-source = "demo"
-source_version_id = "01a1c67d-6093-7194-8781-c436c52cbb1b"  # Infrastructure - Crack Detection
-
-[ci_fixture.model]
-name = "ci-yolov7"
-version = "yolov7-segmentation"
-source = "test"
-source_version_id = "01936972-fe78-706a-8b15-967a78737a11"

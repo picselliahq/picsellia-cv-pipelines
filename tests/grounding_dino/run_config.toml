@@ -2,25 +2,19 @@
 type = "PRE_ANNOTATION"
 
 [input.dataset_version]
-id = "@dataset_version"
+id = "01a1f44b-5928-73b4-bcc9-5cb2a5058a47"
+name = "fixture-v1"
+origin_name = "ci-grounding_dino"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44b-58ba-76dd-a5ce-effe4a822694/version/01a1f44b-5928-73b4-bcc9-5cb2a5058a47/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Maritime - Ship Recognition), source version 01a1c681-cd1a-77a4-b48a-aa59f6c5fe81
 
 [input.model_version]
-id = "@model_version"
+id = "01a1f44b-704e-700c-8101-7d23cbaac211"
+name = "GroundingDINO_SwinT_OGC"
+origin_name = "ci-groundingdino"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/model/01a1f44b-6fc8-773f-b16f-ee3032d93c62/version/01a1f44b-704e-700c-8101-7d23cbaac211"
+# copied from test-account, source version 01976345-2213-746c-9799-0db012ba2330
 
 [parameters]
 box_threshold = 0.35
 text_threshold = 0.25
-
-# --- CI fixture: provisioned by scripts/provision_ci_org.py (not passed to the CLI) ---
-[ci_fixture]
-
-[ci_fixture.datasets.main]
-name = "ci-grounding_dino"
-source = "demo"
-source_version_id = "01a1c681-cd1a-77a4-b48a-aa59f6c5fe81"  # Maritime - Ship Recognition
-
-[ci_fixture.model]
-name = "ci-groundingdino"
-version = "GroundingDINO_SwinT_OGC"
-source = "test"
-source_version_id = "01976345-2213-746c-9799-0db012ba2330"
