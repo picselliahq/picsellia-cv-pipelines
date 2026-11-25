@@ -632,12 +632,15 @@ which holds one small dataset per pipeline (`ci-<pipeline>`, version
 `fixture-v1`) and a copy of the base models (`ci-<model>`).
 
 - `tests/fixtures.toml` declares every fixture (source data, base model).
-- `scripts/provision_ci_org.py` creates them (dry-run by default, `--apply` to write)
-  and records their ids in `tests/fixtures.lock.toml`.
+- `scripts/provision_ci_org.py` creates them (dry-run by default, `--apply` to write).
+  It is run by hand, once per new pipeline; the CI never provisions anything.
 - `tests/<pipeline>/run_config.toml` contain no UUIDs: `"@dataset_version"`,
-  `"@model_version"` and `"@datalake"` are resolved from the lock by
-  `scripts/render_run_config.py` right before each test. The organization comes
-  from `pxl-pipeline login`, so there is no `[auth]` block in those files.
+  `"@model_version"` and `"@datalake"` are resolved **by name** in `Picsellia_CI` by
+  `scripts/render_run_config.py` right before each test (it needs the token given to
+  `test_pipelines.sh`). There is nothing to commit after provisioning. The organization
+  comes from `pxl-pipeline login`, so there is no `[auth]` block in those files.
+- A test whose fixture is missing fails, unless the fixture is flagged `todo` in the
+  manifest (then it is skipped) or listed in `[skipped]`.
 
 To test a pipeline against its fixture:
 
@@ -645,8 +648,9 @@ To test a pipeline against its fixture:
 scripts/test_pipelines.sh --pipeline yolov8/pre_annotation --organization Picsellia_CI --env STAGING --token "$PXL_API_TOKEN"
 ```
 
-To add a pipeline, declare it in `tests/fixtures.toml`, run the provisioning
-script, then use the placeholders in its `run_config.toml`.
+To add a pipeline, declare it in `tests/fixtures.toml`, run
+`scripts/provision_ci_org.py --only '<pipeline>' --apply`, then use the placeholders in
+its `run_config.toml`.
 
 ### Test with Python Directly
 

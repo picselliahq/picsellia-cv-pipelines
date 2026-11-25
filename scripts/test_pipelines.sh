@@ -14,8 +14,9 @@ set -euo pipefail
 #       --organization Picsellia_CI --env STAGING --token "$PXL_API_TOKEN" --report
 #
 # The run_configs under tests/ hold @placeholders (dataset / model / datalake)
-# that are resolved to the ids of the Picsellia_CI fixtures just before each
-# test, see scripts/render_run_config.py and tests/fixtures.lock.toml.
+# that are resolved, by name, to the Picsellia_CI fixtures just before each
+# test, see scripts/render_run_config.py. This needs a token (--token or
+# PXL_API_TOKEN) to look the fixtures up.
 # ---------------------------------------------------------------------------
 
 command -v pxl-pipeline >/dev/null || { echo "❌ 'pxl-pipeline' not found in PATH"; exit 1; }
@@ -107,8 +108,9 @@ run_pipeline_test() {
   RENDERED_DIR="$(mktemp -d)"
   RENDERED_CONFIG="$RENDERED_DIR/run_config.toml"
   set +e
-  render_msg="$(python3 "$BASE_DIR/scripts/render_run_config.py" \
-    --fixture "$DISPLAY_NAME" --config "$RUN_CONFIG" --out "$RENDERED_CONFIG")"
+  render_msg="$(PXL_API_TOKEN="$TOKEN" python3 "$BASE_DIR/scripts/render_run_config.py" \
+    --fixture "$DISPLAY_NAME" --config "$RUN_CONFIG" --out "$RENDERED_CONFIG" \
+    --organization "$ORGANIZATION")"
   render_status=$?
   set -e
   if [[ $render_status -eq 3 ]]; then
