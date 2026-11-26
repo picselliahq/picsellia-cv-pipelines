@@ -5,12 +5,12 @@ type = "PRE_ANNOTATION"
 
 [inputs]
 model_file_name = "pretrained-weights"
-confidence_threshold = 0.1
+confidence_threshold = 0.5
 
 [parameters]
 agnostic_nms = true
 batch_size = 8
-confidence_threshold = 0.1
+confidence_threshold = 0.5
 device = "cuda:0"
 image_size = 640
 label_matching_strategy = "add"
