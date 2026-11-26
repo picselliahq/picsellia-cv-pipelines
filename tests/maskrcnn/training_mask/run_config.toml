@@ -1,19 +1,18 @@
-# ci-skip: not provisioned in Picsellia_CI yet (see the TODO comments below)
+# ci-skip: objects not provisioned in Picsellia_CI yet (the ids below live in test-account)
 override_outputs = true
 
 [job]
 type = "TRAINING"
 
+[auth]
+organization_name = "test-account"
+env = "STAGING"
+
 [input.train_dataset_version]
-# TODO: copy a MASK (RLE) dataset version into Picsellia_CI and paste its block here, e.g.
-#   scripts/copy_to_ci_org.py dataset --source demo --id 01a1cf80-5375-77c6-aae3-9fb9836e67f1 --name ci-maskrcnn-training_mask --apply
-#   (source: Demo-Account "Environment - Land Cover Segmentation", the only MASK dataset there)
-id = "TODO"
+id = "01a20e1a-2007-76f3-a0be-dadc9071960d"
 
 [input.model_version]
-# TODO: same base weights as maskrcnn/training (only used as checkpoint-latest), e.g.
-#   scripts/copy_to_ci_org.py model --source test --id 019c04b7-dbc4-76ed-b46e-e39144a1029a --name ci-mask-rcnn --version pre-trained --apply
-id = "TODO"
+id = "01a20e58-a98d-77ae-936e-6497416e65d1"
 
 [output.experiment]
 name = "test-1"
@@ -23,7 +22,7 @@ project_name = "test-maskrcnn-mask"
 epochs = 2
 batch_size = 1
 image_size = 1024
-backbone = "resnet50_v2"
+backbone = "resnet50"
 learning_rate = 5e-4
 weight_decay = 5e-4
 momentum = 0.9
