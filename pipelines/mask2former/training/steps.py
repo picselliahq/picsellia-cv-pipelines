@@ -18,6 +18,7 @@ from utils.evaluation import (
     save_prediction_overlays,
     write_evaluation_files,
 )
+from utils.export import export_to_torchscript, validate_torchscript
 from utils.inference import run_inference_on_assets
 from utils.log import fmt_duration, get_logger
 from utils.model import (
@@ -145,6 +146,7 @@ def _save_and_upload_artifacts(
     image_mean: tuple[float, ...],
     image_std: tuple[float, ...],
     pretrained_source: str,
+    export_format: str,
 ) -> None:
     """Write the checkpoint and its metadata, then upload them to the experiment."""
     final_dir = os.path.join(picsellia_model.results_dir, picsellia_model.name, "final")
@@ -173,12 +175,54 @@ def _save_and_upload_artifacts(
                 pretrained_source,
                 hp.score_threshold,
                 hp.mask_threshold,
+                torchscript=export_format == "torchscript",
             ),
             f,
             indent=2,
         )
     experiment.store("model-metadata", metadata_path)
     log.info("Uploaded artifact model-metadata (%s)", metadata_path)
+
+
+def _export_torchscript(
+    picsellia_model: Model,
+    experiment: Any,
+    model: torch.nn.Module,
+    device: torch.device,
+    image_size: int,
+    sample_images: list[torch.Tensor],
+) -> None:
+    """Trace the model, upload it as ``model-latest`` and check it against the PyTorch model."""
+    final_dir = os.path.join(picsellia_model.results_dir, picsellia_model.name, "final")
+    torchscript_path = os.path.join(final_dir, "model.torchscript")
+    export_to_torchscript(model, torchscript_path, device, image_size)
+    experiment.store("model-latest", torchscript_path)
+    log.info("Uploaded artifact model-latest (%s)", torchscript_path)
+
+    if not sample_images:
+        log.warning("No sample image: the TorchScript export is not validated")
+        return
+    report = validate_torchscript(
+        torchscript_path, model, torch.stack(sample_images), device
+    )
+    if report["status"] == "ok":
+        log.info("TorchScript check OK: %s", report)
+        experiment.log(
+            name="export/torchscript_matches_eager", data=1.0, type=LogType.VALUE
+        )
+    else:
+        log.warning(
+            "TorchScript output DIFFERS from the PyTorch model on real images: %s",
+            report,
+        )
+        experiment.log(
+            name="export/torchscript_matches_eager", data=0.0, type=LogType.VALUE
+        )
+    experiment.log(
+        name="export/torchscript_max_mask_logits_diff",
+        data=round(report["max_mask_logits_diff"], 6),
+        type=LogType.VALUE,
+    )
 
 
 @step()
@@ -188,7 +232,8 @@ def train(
     """Fine-tune Mask2Former on COCO datasets with RLE masks and upload the weights."""
     ctx = Pipeline.get_active_context()
     hp = ctx.hyperparameters
-    validate_hyperparameters(hp, ctx.export_parameters.export_format)
+    export_format = ctx.export_parameters.export_format
+    validate_hyperparameters(hp, export_format)
     validate_dataset_types(picsellia_datasets)
     seed_everything(hp.seed)
 
@@ -328,7 +373,22 @@ def train(
         image_mean,
         image_std,
         pretrained_label,
+        export_format,
     )
+    if export_format == "torchscript":
+        # After the uploads above: a tracing failure cannot lose the training.
+        sample_dataset = val_ds if len(val_ds) > 0 else train_ds
+        _export_torchscript(
+            picsellia_model,
+            ctx.experiment,
+            model,
+            device,
+            hp.image_size,
+            [
+                sample_dataset[i]["pixel_values"]
+                for i in range(min(2, len(sample_dataset)))
+            ],
+        )
     log.info("Training step completed")
 
 

@@ -198,10 +198,11 @@ def build_model_metadata(
     pretrained_model: str,
     score_threshold: float,
     mask_threshold: float,
+    torchscript: bool = False,
 ) -> dict[str, Any]:
     """Describe the checkpoint so that it can be used without this repository."""
     labels = [id2label[i] for i in sorted(id2label)]
-    return {
+    metadata: dict[str, Any] = {
         "framework": "pytorch",
         "model_type": "mask2former",
         "task": "instance segmentation (MASK)",
@@ -234,6 +235,31 @@ def build_model_metadata(
             "transformers": transformers.__version__,
         },
     }
+    if torchscript:
+        metadata["torchscript_output"] = {
+            "artifact": "model-latest",
+            "input": (
+                f"pixel_values [B, 3, {image_size}, {image_size}] float32: the image "
+                "stretched to a square, scaled to [0, 1] then normalized with "
+                "image_mean / image_std. Any batch size works (checked on 1, 2 "
+                "and 3)"
+            ),
+            "output": (
+                "tuple (class_queries_logits [B, Q, num_classes + 1], "
+                f"masks_queries_logits [B, Q, {image_size // 4}, {image_size // 4}])"
+            ),
+            "post_processing": (
+                "probs = softmax(class_queries_logits, -1)[..., :-1] (the last class is "
+                "no object); score, label = probs.max(-1); keep the queries with "
+                "score above the score threshold; masks = sigmoid(masks_queries_logits) "
+                "resized to the original image size and thresholded at the mask "
+                "threshold. This is what "
+                "Mask2FormerImageProcessor.post_process_instance_segmentation does "
+                "(it also removes the overlaps between instances and weights the score "
+                "by the mask confidence)"
+            ),
+        }
+    return metadata
 
 
 # --------------------------------------------------------------------------- inference

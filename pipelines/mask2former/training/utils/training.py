@@ -21,7 +21,7 @@ from utils.model import InstancePredictor, instances_to_detections, snapshot_sta
 log = get_logger()
 
 LR_SCHEDULERS = ("cosine", "step")
-EXPORT_FORMATS = ("pytorch",)
+EXPORT_FORMATS = ("torchscript", "pytorch")
 
 
 # --------------------------------------------------------------------------- checks
@@ -30,7 +30,8 @@ def validate_hyperparameters(hp: Any, export_format: str) -> None:
     if export_format not in EXPORT_FORMATS:
         raise ValueError(
             f"export_format '{export_format}' is not supported by this pipeline: "
-            f"only {EXPORT_FORMATS} is exported."
+            f"use one of {EXPORT_FORMATS} ('pytorch' uploads the checkpoint only, "
+            "'torchscript' also exports the traced model)."
         )
     if hp.lr_scheduler not in LR_SCHEDULERS:
         raise ValueError(

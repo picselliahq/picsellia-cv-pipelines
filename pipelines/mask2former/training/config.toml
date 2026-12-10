@@ -91,7 +91,7 @@ All of them have a default; set only what you want to change.
 
 | Parameter | Default | Meaning |
 |-----------|---------|---------|
-| `export_format` | `pytorch` | The only format supported (the checkpoint itself). Any other value stops the training at the start |
+| `export_format` | `torchscript` | `torchscript` also exports the traced model (`model-latest`) and checks it against the PyTorch model; `pytorch` only uploads the checkpoint. Any other value (ONNX included) stops the training at the start |
 
 ## What the pipeline does
 
@@ -99,7 +99,7 @@ All of them have a default; set only what you want to change.
 2. Loads the pretrained checkpoint (model version file, else Hugging Face hub) and re-creates the class head for your classes.
 3. Trains with AdamW (smaller learning rate on the backbone), warmup, the chosen schedule, optional bfloat16, gradient clipping and horizontal flip. After every epoch, computes the validation loss and, every `val_map_every` epochs, the validation mask mAP.
 4. Keeps the best epoch (`keep_best`) and can stop early (`patience`).
-5. Uploads `checkpoint-latest` and `model-metadata`.
+5. Uploads `checkpoint-latest` and `model-metadata`, then (`export_format = torchscript`) traces the model, uploads `model-latest` and checks it against the PyTorch model on real validation images. The checkpoint is uploaded first, so a failing export never loses the training.
 6. Runs the model on the test split and computes the COCO mask and box metrics.
 7. Sends the test masks to Picsellia as evaluations, logs prediction overlays and uploads the metrics.
 
@@ -110,11 +110,12 @@ All of them have a default; set only what you want to change.
 | Artifact | Content |
 |----------|---------|
 | `checkpoint-latest` | PyTorch checkpoint (best epoch if `keep_best`): `model_state_dict`, `config` (Mask2Former config, so the model is rebuilt without network access), `id2label`, `image_size`, `image_mean`, `image_std`, `pretrained_model` (where the starting weights came from) |
-| `model-metadata` | Labels, image size and normalisation, default thresholds, output format and how to load the checkpoint |
+| `model-latest` | TorchScript model (`export_format = torchscript`) |
+| `model-metadata` | Labels, image size and normalisation, default thresholds, output format, how to load the checkpoint and the TorchScript input / output / post-processing |
 | `mask-metrics` | Test metrics (JSON) |
 | `mask-predictions` | Test instances as RLE masks (JSON), uploaded when below 50 MB |
 
-There is no TorchScript or ONNX export: Mask2Former's dynamic post-processing does not trace reliably. Load the checkpoint with `transformers` as described in `model-metadata`.
+**TorchScript output** (`model-latest`): the input is `pixel_values` `[B, 3, S, S]`, the image stretched to a square of `image_size`, scaled to [0, 1] and normalized with `image_mean` / `image_std` (any batch size works). The output is a tuple `(class_queries_logits [B, Q, num_classes + 1], masks_queries_logits [B, Q, S/4, S/4])`: the raw logits. The post-processing is not in the graph: softmax the class logits and drop the last class (no object), keep the queries above the score threshold, apply a sigmoid to the mask logits, resize them to the image and threshold them (`Mask2FormerImageProcessor.post_process_instance_segmentation` does all of it, plus the removal of overlaps). There is no ONNX export: the deformable attention of the pixel decoder (`GridSample`) is not supported by onnxruntime.
 
 **Logs**
 
@@ -128,6 +129,7 @@ There is no TorchScript or ONNX export: Mask2Former's dynamic post-processing do
 | `test/mAP50-95(B)`, `test/mAP50(B)`, `test/mAP75(B)`, `test/mAR100(B)` | The same metrics on the boxes (tight boxes of the masks) |
 | `test/metrics` | Table with one row per class plus `all`: images, instances, mask and box metrics |
 | `test/inference_time_ms`, `test/time_per_image_ms` | Model forward time per image, and per image with loading and mask encoding |
+| `export/torchscript_matches_eager`, `export/torchscript_max_mask_logits_diff` | 1 when the TorchScript logits match the PyTorch ones on real images, 0 when they do not; and the largest difference on the mask logits |
 | `test/images_evaluated`, `test/masks_detected` | Number of test images and of instances above `metrics_score_threshold` |
 | `test/prediction_NN` | Test images with the predicted masks drawn on them |
 

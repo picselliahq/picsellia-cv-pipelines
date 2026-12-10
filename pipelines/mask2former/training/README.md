@@ -10,7 +10,7 @@ Mask2Former (Hugging Face `transformers`, Swin-Tiny by default) is a query-based
 | Dataset version type | `MASK` | `MASK` |
 | Model version `inference_type` | `MASK` | `MASK` |
 | Optimizer | SGD | AdamW (backbone lr x0.1) |
-| Export | TorchScript | PyTorch checkpoint only |
+| Export | TorchScript (full model, post-processed outputs) | TorchScript (raw logits, post-processing outside the graph) and PyTorch checkpoint |
 | Resizing | shorter side to `image_size` | stretched to `image_size` x `image_size` |
 
 This pipeline only accepts `MASK` dataset versions, for the `train`, `val` and `test` splits alike: it stops at the start, with an explicit error, on any other type. For `SEGMENTATION` (polygon) datasets, convert them with the `polygons_to_RLE_mask` pipeline first.
@@ -18,7 +18,7 @@ This pipeline only accepts `MASK` dataset versions, for the `train`, `val` and `
 ## What You'll Get
 
 - A Mask2Former model fine-tuned on your data, starting from a COCO instance-segmentation checkpoint with a class head re-created for your classes
-- Experiment artifacts: `checkpoint-latest` (self-contained PyTorch checkpoint), `model-metadata`, `mask-metrics` and `mask-predictions` (JSON)
+- Experiment artifacts: `checkpoint-latest` (self-contained PyTorch checkpoint), `model-latest` (TorchScript, checked against the PyTorch model), `model-metadata`, `mask-metrics` and `mask-predictions` (JSON)
 - The test-set predictions as Picsellia **evaluations** of the experiment (one per image, masks sent as RLE), with the metrics computed by the platform
 - COCO metrics computed in the pipeline: mask and box mAP/mAR (`test/mAP50-95(M)`, ...) and a per-class table (`test/metrics`)
 - A few test images with the predicted masks drawn on them (`test/prediction_NN`)
@@ -68,7 +68,9 @@ The exhaustive list (defaults, meaning, outputs and logs) is the markdown descri
 
 ## Export and Limits
 
-- Only the `pytorch` export exists (the checkpoint itself). Mask2Former's dynamic post-processing does not trace reliably to TorchScript / ONNX. Load the checkpoint as described in `model-metadata`: the Mask2Former config is stored with the weights, so no network access is needed.
+- `export_format = "torchscript"` (default) uploads the traced model as `model-latest` after the checkpoint, and checks it against the PyTorch model on real validation images (`export/torchscript_matches_eager`). It returns the **raw logits** `(class_queries_logits, masks_queries_logits)` for a normalized `[B, 3, S, S]` input: the post-processing (scores, thresholds, one mask per instance) is not in the graph and is described in `model-metadata` (`Mask2FormerImageProcessor.post_process_instance_segmentation` does it). `export_format = "pytorch"` only uploads the checkpoint.
+- There is no ONNX export: it traces, but onnxruntime has no kernel for `GridSample`, used by the deformable attention of the pixel decoder.
+- Load the checkpoint as described in `model-metadata`: the Mask2Former config is stored with the weights, so no network access is needed.
 - Images are stretched to a square, so very elongated images lose their aspect ratio (masks are resized back to the original size for metrics and evaluations).
 - Polygon annotations inside a `MASK` dataset are skipped; only RLE masks are used.
 - The Hugging Face checkpoints are published under their own license: check it for your use case.
