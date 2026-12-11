@@ -199,7 +199,6 @@ def _save_and_upload(
     model_path = os.path.join(final_dir, "model.pth")
     torch.save(checkpoint_dict(model, id2label, hp.image_size, hp.encoder), model_path)
     picsellia_model.save_artifact_to_experiment(
-        experiment=experiment,
         artifact_name="checkpoint-latest",
         artifact_path=model_path,
     )
@@ -232,7 +231,6 @@ def _save_and_upload(
     torchscript_path = os.path.join(final_dir, "model.torchscript")
     export_to_torchscript(model, torchscript_path, device)
     picsellia_model.save_artifact_to_experiment(
-        experiment=experiment,
         artifact_name="model-latest",
         artifact_path=torchscript_path,
     )
@@ -288,7 +286,7 @@ def evaluate(
     name_to_img_id = {im["file_name"]: i for i, im in gt.imgs.items()}
 
     confusion = np.zeros((len(class_names),) * 2, dtype=np.int64)
-    per_asset: dict[Any, list] = {}
+    per_asset: list[tuple[Any, list]] = []
     overlay_paths: list[str] = []
     output_dir = os.path.join(ctx.working_dir, "evaluation", "overlays")
     os.makedirs(output_dir, exist_ok=True)
@@ -308,9 +306,10 @@ def evaluate(
         update_confusion(
             confusion, torch.from_numpy(class_map), torch.from_numpy(target)
         )
-        per_asset[asset] = class_masks_to_evaluations(
+        masks = class_masks_to_evaluations(
             class_map, probs, id2label, hp.min_mask_pixels
         )
+        per_asset.append((asset, masks))
         if len(overlay_paths) < hp.overlay_images:
             overlay_path = os.path.join(output_dir, f"{n:04d}.jpg")
             draw_overlay(image, class_map).save(overlay_path, quality=90)

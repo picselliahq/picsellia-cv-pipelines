@@ -75,13 +75,13 @@ def draw_overlay(
 def push_mask_evaluations(
     experiment: Any,
     ds: Any,
-    per_asset: dict[Any, list[tuple[str, np.ndarray, float]]],
+    per_asset: list[tuple[Any, list[tuple[str, np.ndarray, float]]]],
     inference_type: Any,
 ) -> int:
     """Send class masks to Picsellia as evaluations, then compute the platform metrics."""
     labels: dict[str, Any] = {}
     n = 0
-    for asset, masks in per_asset.items():
+    for asset, masks in per_asset:
         entries = []
         for name, mask, score in masks:
             if name not in labels:

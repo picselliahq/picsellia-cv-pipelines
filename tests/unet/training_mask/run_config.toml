@@ -1,4 +1,3 @@
-# ci-skip: model version not created yet (id of UNet-Mask/v1 on test-account, available after the first staging deploy of this pipeline)
 override_outputs = true
 
 [job]
@@ -12,8 +11,9 @@ env = "STAGING"
 [input.train_dataset_version]
 id = "01a2123d-ed2e-73d7-8412-d2c647b3a333"
 
+# UNet-Mask / v1, created by the staging deploy of this pipeline
 [input.model_version]
-id = "TODO"
+id = "01a265c3-8e9c-71a6-8cf4-4cb5e7c98ce5"
 
 [output.experiment]
 name = "test-1"
