@@ -1,0 +1,32 @@
+override_outputs = true
+
+[job]
+type = "TRAINING"
+
+[auth]
+organization_name = "test-account"
+env = "STAGING"
+
+# Small MASK dataset (24 images, 4 classes): ci-maskrcnn-training_mask-configs / single
+[input.train_dataset_version]
+id = "01a2123d-ed2e-73d7-8412-d2c647b3a333"
+
+# UNet-Mask / v1, created by the staging deploy of this pipeline
+[input.model_version]
+id = "01a265c3-8e9c-71a6-8cf4-4cb5e7c98ce5"
+
+[output.experiment]
+name = "test-1"
+project_name = "test-unet-mask"
+
+[hyperparameters]
+epochs = 2
+batch_size = 2
+image_size = 256
+encoder = "resnet18"
+pretrained_encoder = true
+learning_rate = 1e-3
+weight_decay = 1e-4
+lr_scheduler = "cosine"
+dice_weight = 0.5
+transfer_learning = false
