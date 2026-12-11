@@ -1,3 +1,4 @@
+# ci-skip: check that DOTA versions hold oriented boxes (or polygons); otherwise pick another source (objects below live in test-account)
 override_outputs = true
 
 [job]

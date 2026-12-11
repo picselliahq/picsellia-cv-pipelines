@@ -8,16 +8,19 @@ set -euo pipefail
 #
 # Examples:
 #   scripts/test_pipelines.sh --pipeline all \
-#       --organization test-account --env STAGING --token "$PXL_API_TOKEN"
+#       --organization Picsellia_CI --env STAGING --token "$PXL_API_TOKEN"
 #
 #   scripts/test_pipelines.sh --pipeline yolov8/pre_annotation \
-#       --organization test-account --env STAGING --token "$PXL_API_TOKEN" --report
+#       --organization Picsellia_CI --env STAGING --token "$PXL_API_TOKEN" --report
+#
+# A run_config that contains a line "# ci-skip: <reason>" is skipped (shown as ⏭️, not
+# a failure): the objects it points to are not provisioned in Picsellia_CI yet.
 # ---------------------------------------------------------------------------
 
 command -v pxl-pipeline >/dev/null || { echo "❌ 'pxl-pipeline' not found in PATH"; exit 1; }
 
 PIPE="all"                           # all | <top> | <top/sub>
-ORGANIZATION="${ORGANIZATION:-test-account}"
+ORGANIZATION="${ORGANIZATION:-Picsellia_CI}"
 ENVIRONMENT="${ENVIRONMENT:-STAGING}"
 TOKEN="${PXL_API_TOKEN:-}"           # can also be provided via --token
 WRITE_REPORT=false
@@ -96,6 +99,15 @@ run_pipeline_test() {
   echo "Config:   $RUN_CONFIG"
   echo "─────────────────────────────────────────────"
   echo
+
+  # Opt-out marker: "# ci-skip: <reason>" in the run_config.
+  local skip_reason
+  skip_reason="$(sed -n 's/^# ci-skip: *//p' "$RUN_CONFIG" | head -n 1)"
+  if [[ -n "$skip_reason" ]]; then
+    echo "⏭️  $DISPLAY_NAME: skipped ($skip_reason)"
+    RESULTS+=("⏭️ $DISPLAY_NAME (skipped: $skip_reason)")
+    return
+  fi
 
   pushd "$PIPELINE_DIR" >/dev/null || {
     echo "⚠️  Failed to cd into $PIPELINE_DIR, skipping $DISPLAY_NAME"

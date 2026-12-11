@@ -1,10 +1,6 @@
 [job]
 type = "PRE_ANNOTATION"
 
-[auth]
-organization_name = "test-account"
-env = "STAGING"
-
 [parameters]
 threshold = 0.3
 mask_threshold = 0.5
@@ -14,7 +10,11 @@ deduplication_strategy = "keep_smaller"
 annotation_mode = "concatenate"
 
 [input.dataset_version]
-id = "019b6f03-1eed-7137-9b44-35bd2134aa1c"
+id = "01a1f44b-d7d2-735a-abbb-0c21e7e50b43"
+name = "fixture-v1"
+origin_name = "ci-SAM3_Bbox"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44b-d775-7601-ada4-19c2ad4d199d/version/01a1f44b-d7d2-735a-abbb-0c21e7e50b43/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Smart City - Urban Traffic), source version 01a1ca15-017a-70a3-8ddc-b1282ae5bee4
 
 [inputs]
 text_prompt = "car,person,bicycle"

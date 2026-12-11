@@ -3,10 +3,6 @@ override_outputs = true
 [job]
 type = "DATASET_VERSION_CREATION"
 
-[auth]
-organization_name = "test-account"
-env = "STAGING"
-
 [inputs]
 output_dataset_version_name = "polygons-from-boxes"
 
@@ -18,4 +14,8 @@ fallback_to_bbox_polygon = true
 annotation_mode = "replace"
 
 [input.dataset_version]
-id = "019b6f03-1eed-7137-9b44-35bd2134aa1c"
+id = "01a1f44b-f63d-7179-935f-e7727ddd3d47"
+name = "fixture-v1"
+origin_name = "ci-SAM3_polygons_from_box"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44b-f599-76ad-af9e-005852adb318/version/01a1f44b-f63d-7179-935f-e7727ddd3d47/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Maritime - Ship Recognition), source version 01a1c681-18c4-775a-a778-558600be5aad

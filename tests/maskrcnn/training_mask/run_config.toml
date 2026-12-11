@@ -1,3 +1,4 @@
+# ci-skip: objects not provisioned in Picsellia_CI yet (the ids below live in test-account)
 override_outputs = true
 
 [job]

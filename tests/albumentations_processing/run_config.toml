@@ -3,11 +3,6 @@ override_outputs = true
 [job]
 type = "DATASET_VERSION_CREATION"
 
-[auth]
-organization_name = "test-account"
-env = "STAGING"
-host = "https://staging.picsellia.com"
-
 [parameters]
 add_noise = false
 data_tag = "processed"
@@ -19,8 +14,12 @@ scale_max = 1.1
 scale_min = 0.9
 
 [input.dataset_version]
-id = "01892b88-ba7e-7a75-a146-3b9d48280fba"
+id = "01a1f44c-24c5-76a1-b01c-2f1134cdad0e"
+name = "fixture-v1"
+origin_name = "ci-albumentations_processing"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44c-245e-77a7-a24d-80dd572fdf02/version/01a1f44c-24c5-76a1-b01c-2f1134cdad0e/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Manufacturing - PCB Components), source version 01a1c68f-329a-7472-a7e7-ca3760672548
 
 [inputs]
-datalake = "0189266d-6675-775a-985c-441b2820bdc9"
+datalake = "01a1ef8d-f022-72ee-bcd3-39c00701804e"  # default datalake of Picsellia_CI
 target_version_name = "test_albumentations_processing"

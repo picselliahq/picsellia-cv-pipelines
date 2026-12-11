@@ -1,3 +1,4 @@
+# ci-skip: needs image embeddings already computed on the platform; SDK can check but not trigger it (objects below live in test-account)
 override_outputs = true
 
 [job]

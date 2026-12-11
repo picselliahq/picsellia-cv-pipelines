@@ -3,18 +3,14 @@ override_outputs = true
 [job]
 type = "PRE_ANNOTATION"
 
-[auth]
-organization_name = "test-account"
-env = "STAGING"
-
 [inputs]
 model_file_name = "pretrained-weights"
-confidence_threshold = 0.1
+confidence_threshold = 0.5
 
 [parameters]
 agnostic_nms = true
 batch_size = 8
-confidence_threshold = 0.1
+confidence_threshold = 0.5
 device = "cuda:0"
 image_size = 640
 label_matching_strategy = "add"
@@ -22,7 +18,15 @@ model_file_name = "pretrained-weights"
 replace_annotations = false
 
 [input.dataset_version]
-id = "0198e049-b98a-7bb6-b043-7cc3c8eeb5e3"
+id = "01a1f448-e4cb-76d6-98fc-ba36dc42003a"
+name = "fixture-v1"
+origin_name = "ci-yolov8-pre_annotation"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f447-b143-729f-a4d1-86f7aaa0c736/version/01a1f448-e4cb-76d6-98fc-ba36dc42003a/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Safety - PPE Detection), source version 01a1c693-4ca6-7418-9b9d-e55477c7716c
 
 [input.model_version]
-id = "0196a0ec-e802-775f-818a-4d3482f31d31"
+id = "01a1f449-26ef-744d-a1cb-994662fef3e2"
+name = "YoloV8-m"
+origin_name = "ci-yolov8-objectdetection"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/model/01a1f449-2667-77e5-9c1b-0f51ca114827/version/01a1f449-26ef-744d-a1cb-994662fef3e2"
+# copied from test-account, source version 0196a0ec-e802-775f-818a-4d3482f31d31
