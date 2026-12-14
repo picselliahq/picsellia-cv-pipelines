@@ -1,0 +1,14 @@
+# Parameters for offline/run_local.py: same keys as the Picsellia training form.
+[hyperparameters]
+epochs = 30
+batch_size = 8
+image_size = 512
+device = "cpu"        # "mps" on Apple Silicon, "cuda:0" on a GPU
+workers = 0
+amp = false
+validate = true
+plots = false
+
+[augmentations_parameters]
+degrees = 90.0
+flipud = 0.5
