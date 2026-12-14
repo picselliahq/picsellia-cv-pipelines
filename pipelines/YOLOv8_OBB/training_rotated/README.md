@@ -133,6 +133,16 @@ mAP50-95 0.63, 107 predicted rectangles, all valid.
 
 ---
 
+### No CI test yet
+
+There is deliberately no `tests/YOLOv8_OBB/training_rotated/run_config.toml`:
+the CI test script runs every run_config it finds, and no dataset with rotated
+rectangles can exist on the platform before the release. Once one does, copy a
+small rotated `OBJECT_DETECTION` dataset into the CI organization and add the
+run_config.
+
+---
+
 ## Caveats
 
 - **SDK without rotation.** `Experiment.add_evaluation` does not send
