@@ -31,7 +31,7 @@ The classes come from the `train` split. Images whose label is not in it are ign
 | `epochs` | `30` | Passes over the training split |
 | `batch_size` | `32` | Images per iteration |
 | `image_size` | `224` | Images are resized to `image_size` x `image_size` for training and inference |
-| `backbone` | `convnext_tiny` | Any timm model name. An unknown name stops the training at the start |
+| `backbone` | `auto` | Any timm model name. `auto` uses the name of the attached model version (`convnext_tiny` when that name is not a timm model). An unknown name stops the training at the start |
 | `pretrained_backbone` | `true` | Start from the timm pretrained weights (ImageNet) |
 | `transfer_learning` | `false` | Start from `checkpoint-latest` of the attached model version (same backbone required; the classifier head is re-initialized if the number of classes differs) |
 | `drop_rate` | `0.0` | Dropout before the classifier |
@@ -77,8 +77,95 @@ parameters_class = "utils/parameters.py:TrainingHyperParameters"
 image_name = "picsellia/training-timm"
 image_tag = "1.0.0"
 
-[model_version]
-name = "v1"
+# One model version per supported backbone: the version name is the timm model name.
+# With the default `backbone = "auto"`, the pipeline trains the backbone named by the attached model version.
+
+[[model_versions]]
+name = "resnet18"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "resnet50"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "resnext50_32x4d"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "convnext_tiny"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "convnext_small"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "convnext_base"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "efficientnet_b0"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "efficientnet_b3"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "tf_efficientnetv2_s"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "mobilenetv3_large_100"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "regnety_040"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "vit_small_patch16_224"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "vit_base_patch16_224"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "swin_tiny_patch4_window7_224"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+
+[[model_versions]]
+name = "deit_small_patch16_224"
 origin_name = "timm-classification"
 framework = "PYTORCH"
 inference_type = "CLASSIFICATION"

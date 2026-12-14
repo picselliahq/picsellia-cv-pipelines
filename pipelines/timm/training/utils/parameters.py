@@ -16,7 +16,7 @@ class TrainingHyperParameters(HyperParameters):
         self.backbone = self.extract_parameter(
             ["backbone", "model_name", "model_backbone"],
             expected_type=str,
-            default="convnext_tiny",
+            default="auto",
         )
         self.pretrained_backbone = self.extract_parameter(
             ["pretrained_backbone"], expected_type=bool, default=True

@@ -17,6 +17,20 @@ log = get_logger()
 LR_SCHEDULERS = ("cosine", "step")
 
 
+DEFAULT_BACKBONE = "convnext_tiny"
+
+
+def resolve_backbone(hp: Any, model_version_name: str | None) -> str:
+    """Replace `backbone = "auto"` by the name of the model version, when it is a timm model."""
+    import timm
+
+    if hp.backbone != "auto":
+        return hp.backbone
+    if model_version_name and timm.is_model(model_version_name):
+        return model_version_name
+    return DEFAULT_BACKBONE
+
+
 def validate_hyperparameters(hp: Any, export_format: str) -> None:
     import timm
 

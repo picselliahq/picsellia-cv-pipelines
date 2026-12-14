@@ -42,6 +42,7 @@ from utils.training import (
     build_lr_scheduler,
     log_device,
     metrics_from_confusion,
+    resolve_backbone,
     top_k_correct,
     train_one_epoch,
     update_confusion,
@@ -80,6 +81,8 @@ def train(
     """Train a timm classifier on CLASSIFICATION datasets and upload the weights."""
     ctx = Pipeline.get_active_context()
     hp = ctx.hyperparameters
+    version = getattr(picsellia_model, "model_version", None)
+    hp.backbone = resolve_backbone(hp, getattr(version, "name", None))
     validate_hyperparameters(hp, ctx.export_parameters.export_format)
     validate_dataset_types(picsellia_datasets)
     seed_everything(hp.seed)
