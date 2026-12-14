@@ -23,8 +23,8 @@ project_name = "test-timm-classification"
 epochs = 2
 batch_size = 8
 image_size = 128
-backbone = "resnet18"
+backbone = "efficientnet_b0"
 # the CI HF_TOKEN is invalid (401 on every Hugging Face download, where timm weights live)
-pretrained_backbone = false
+pretrained_backbone = true
 learning_rate = 1e-3
 transfer_learning = false
