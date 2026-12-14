@@ -1,4 +1,3 @@
-# ci-skip: model version not created yet (id of timm-classification/v1 on test-account, available after the first staging deploy of this pipeline)
 override_outputs = true
 
 [job]
@@ -12,8 +11,9 @@ env = "STAGING"
 [input.train_dataset_version]
 id = "01892b87-f7a7-77f6-9ab8-489213c64f3d"
 
+# timm-classification / v1, created by the staging deploy of this pipeline
 [input.model_version]
-id = "TODO"
+id = "01a2741b-d0e5-712d-8822-45e6128fac38"
 
 [output.experiment]
 name = "test-1"
