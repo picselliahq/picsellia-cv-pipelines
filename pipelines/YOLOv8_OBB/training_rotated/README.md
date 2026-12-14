@@ -133,13 +133,32 @@ mAP50-95 0.63, 107 predicted rectangles, all valid.
 
 ---
 
-### No CI test yet
+### Running on the platform before the studio supports rotation
 
-There is deliberately no `tests/YOLOv8_OBB/training_rotated/run_config.toml`:
-the CI test script runs every run_config it finds, and no dataset with rotated
-rectangles can exist on the platform before the release. Once one does, copy a
-small rotated `OBJECT_DETECTION` dataset into the CI organization and add the
-run_config.
+The platform API stores rotated rectangles since hinokuni v3.106 (prod
+2026-12-14, staging since v3.106.0-rc.3), but neither the studio nor the SDK
+can create them yet. `offline/upload_fixture.py` uploads a fixture with real
+rotations through the API (`bulk-rectangles` with `rotation`), activates
+rotation on the version, optionally creates an `OBJECT_DETECTION` model version
+with `pretrained-weights`, then checks the platform's COCO export against
+`offline/platform_export.py` and prints the run_config blocks. Dry run by
+default, `--apply` to create:
+
+```bash
+PICSELLIA_STAGING_API_TOKEN=... uv run python -m offline.upload_fixture \
+    --fixture /tmp/obb_fixture --organization Picsellia_CI \
+    --weights-from <model_version_id> --weights-org test-account --apply
+```
+
+### CI test
+
+`tests/YOLOv8_OBB/training_rotated/run_config.toml` points to the fixture
+uploaded with `upload_fixture.py` in test-account on staging (the organization
+the CI on `main` uses): dataset `ci-YOLOv8_OBB-training_rotated/fixture-v1`
+(120 synthetic images, 505 rectangles, 365 rotated) and model version
+`ci-yolov8-obb-0` (`OBJECT_DETECTION`, `yolov8n-obb.pt`). A green test is not
+enough on its own: `pxl-pipeline test` can pass without training, so check the
+experiment holds the `test/...` metrics, `best-model` and rotated evaluations.
 
 ---
 
@@ -178,6 +197,7 @@ pipelines/YOLOv8_OBB/training_rotated/
 │   ├── platform_export.py   # copy of the platform OBB export (hinokuni development)
 │   ├── generate_fixture.py  # synthetic or from-coco fixtures in the platform format
 │   ├── run_local.py         # runs utils/ on a fixture and checks the outputs
-│   └── run_config.toml      # parameters for run_local
+│   ├── run_config.toml      # parameters for run_local
+│   └── upload_fixture.py    # uploads a fixture with rotated rectangles to Picsellia
 ├── config.toml, pyproject.toml, uv.lock, Dockerfile
 ```

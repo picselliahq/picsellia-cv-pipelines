@@ -14,6 +14,7 @@ Output, per split (``train``, ``val``, ``test``)::
     <out>/images/<split>/<file>                            the images
     <out>/annotations/<split>/coco_annotations.json        platform COCO export
     <out>/yolo_obb/<split>/<stem>.txt + data.yaml          platform YOLO_OBB export
+    <out>/rectangles/<split>.json                          rectangles as stored (x, y, w, h, rotation)
 
 Run from the pipeline folder::
 
@@ -78,6 +79,24 @@ def write_split(
                     for r in image.rectangles
                 )
             )
+
+    # The rectangles as the platform stores them, for offline/upload_fixture.py
+    rectangles_dir = os.path.join(out, "rectangles")
+    os.makedirs(rectangles_dir, exist_ok=True)
+    with open(os.path.join(rectangles_dir, f"{split}.json"), "w") as f:
+        json.dump(
+            {
+                "labels": labels,
+                "images": [
+                    {
+                        "file_name": image.file_name,
+                        "rectangles": [vars(r) for r in image.rectangles],
+                    }
+                    for image in images
+                ],
+            },
+            f,
+        )
 
     n_rect = sum(len(i.rectangles) for i in images)
     n_rot = sum(1 for i in images for r in i.rectangles if r.rotation)

@@ -1,0 +1,35 @@
+override_outputs = true
+
+[job]
+type = "TRAINING"
+
+[hyperparameters]
+batch_size = 8
+device = "cuda:0"
+epochs = 10
+image_size = 512
+validate = true
+train_set_split_ratio = 0.8
+
+[augmentations_parameters]
+degrees = 90.0
+flipud = 0.5
+
+[input.train_dataset_version]
+id = "01a27439-6ffe-7737-968a-175e036a9c65"
+name = "fixture-v1"
+origin_name = "ci-YOLOv8_OBB-training_rotated"
+url = "https://staging.picsellia.com/dataset/version/01a27439-6ffe-7737-968a-175e036a9c65"
+# synthetic rotated rectangles (120 images, 505 boxes, 365 rotated), uploaded with
+# pipelines/YOLOv8_OBB/training_rotated/offline/upload_fixture.py (studio and SDK cannot create them yet)
+
+[input.model_version]
+id = "01a2743a-1617-769f-844d-2d7921dbfb33"
+name = "ci-yolov8-obb-0"
+origin_name = "ci-yolov8-obb"
+url = "https://staging.picsellia.com/model/version/01a2743a-1617-769f-844d-2d7921dbfb33"
+# OBJECT_DETECTION version holding yolov8n-obb.pt, copied from test-account model version 019e6375-9c01-73dd-ab79-260217706785
+
+[output.experiment]
+name = "yolov8_obb_rotated_exp1"
+project_name = "ci-out-YOLOv8_OBB-training_rotated"
