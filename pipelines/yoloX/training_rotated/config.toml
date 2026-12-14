@@ -1,0 +1,20 @@
+[metadata]
+name = "yoloX/training_rotated"
+version = "1.0.0"
+description = "YOLOX-OBB (KLD loss) training on rotated rectangles."
+type = "TRAINING"
+
+[execution]
+pipeline_script = "pipeline.py"
+requirements_file = "pyproject.toml"
+parameters_class = "utils/parameters.py:TrainingHyperParameters"
+
+[docker]
+image_name = "picsellia/training-yolox-obb-rotated"
+image_tag = "1.0.0"
+
+[model_version]
+name = "v1"
+origin_name = "YOLOX-OBB"
+framework = "PYTORCH"
+inference_type = "OBJECT_DETECTION"
