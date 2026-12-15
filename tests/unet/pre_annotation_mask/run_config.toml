@@ -9,7 +9,8 @@ env = "STAGING"
 
 [parameters]
 model_file_name = "checkpoint-latest"
-device = "cuda"
+# The CI GPU runner driver is too old for torch CUDA, so the test runs on the CPU.
+device = "cpu"
 confidence_threshold = 0.0
 min_mask_pixels = 16
 annotation_mode = "replace"

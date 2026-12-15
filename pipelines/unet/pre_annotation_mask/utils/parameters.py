@@ -11,7 +11,8 @@ class ProcessingParameters(Parameters):
         self.model_file_name = self.extract_parameter(
             ["model_file_name"], expected_type=str, default="checkpoint-latest"
         )
-        # CUDA device (e.g. "cuda", "cuda:1"). GPU only: no CPU fallback.
+        # "cuda" (or "cuda:1") fails when no GPU is available: there is no silent CPU
+        # fallback. Set "cpu" explicitly to run on the CPU.
         self.device = self.extract_parameter(
             ["device"], expected_type=str, default="cuda"
         )
