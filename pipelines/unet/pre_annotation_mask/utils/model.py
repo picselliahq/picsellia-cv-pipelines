@@ -102,9 +102,13 @@ class UNetPredictor:
 
 
 def resolve_device(requested: str) -> torch.device:
-    if requested.startswith("cuda") and not torch.cuda.is_available():
-        return torch.device("cpu")
-    return torch.device(requested)
+    """GPU only: fail instead of silently falling back on the CPU."""
+    device = torch.device(requested)
+    if device.type != "cuda":
+        raise ValueError(f"This pipeline runs on GPU only (device={requested!r}).")
+    if not torch.cuda.is_available():
+        raise RuntimeError("No CUDA GPU available: this pipeline runs on GPU only.")
+    return device
 
 
 def load_predictor(checkpoint_path: str, device: torch.device) -> UNetPredictor:
