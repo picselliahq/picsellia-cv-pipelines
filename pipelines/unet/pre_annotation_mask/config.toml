@@ -1,0 +1,38 @@
+[metadata]
+name = "unet-mask-pre-annotation"
+version = "1.0.0"
+description = '''
+# UNet pre-annotation for MASK datasets
+
+Pre-annotates a **MASK** dataset version with a **UNet** model version trained by the `unet-mask-training` pipeline. Each image is segmented at its original resolution and one RLE mask per predicted class is imported (the background is not annotated), scored with the mean class probability over the mask.
+
+## Inputs
+
+- **Dataset version**: a MASK dataset version, or one with no type configured (it is set to MASK). Any other type stops the processing.
+- **`model_version`**: a UNet model version trained by the training pipeline. It must hold the PyTorch checkpoint (`checkpoint-latest` by default), which carries the weights, the encoder, the image size and the labels. The TorchScript export is not used since it has no class probabilities.
+
+## Parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `model_file_name` | `checkpoint-latest` | Name of the checkpoint file in the model version |
+| `device` | `cuda` | Falls back on the CPU when no GPU is available |
+| `confidence_threshold` | `0.0` | A pixel whose best class probability is below it becomes background. `0` is the plain argmax, as in the training evaluation |
+| `min_mask_pixels` | `16` | Smallest class mask kept |
+| `annotation_mode` | `keep` | Assets that already have annotations: `keep` skips them, `replace` overwrites them, `concatenate` adds the masks |
+
+Labels of the model that are missing from the dataset version are created. Images where nothing is predicted are left untouched, whatever the mode.
+'''
+type = "PRE_ANNOTATION"
+
+[execution]
+pipeline_script = "pipeline.py"
+requirements_file = "pyproject.toml"
+parameters_class = "utils/parameters.py:ProcessingParameters"
+inputs_class = "utils/inputs.py:ProcessingInputs"
+
+[docker]
+image_name = "picsellia/unet-mask-pre-annotation"
+image_tag = "1.0.0"
+cpu = 4
+gpu = 1

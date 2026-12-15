@@ -1,0 +1,23 @@
+override_outputs = true
+
+[job]
+type = "PRE_ANNOTATION"
+
+[auth]
+organization_name = "test-account"
+env = "STAGING"
+
+[parameters]
+model_file_name = "checkpoint-latest"
+device = "cuda"
+confidence_threshold = 0.0
+min_mask_pixels = 16
+annotation_mode = "replace"
+
+# Target MASK dataset version to pre-annotate ("replace" overwrites its annotations).
+[input.dataset_version]
+id = "01a27a03-fa07-777c-8f06-c89bb66307d1"
+
+# Trained UNet model version holding a `checkpoint-latest` file.
+[input.model_version]
+id = "01a27a03-3f06-741b-8921-c13903d4a465"
