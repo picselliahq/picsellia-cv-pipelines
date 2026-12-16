@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import logging
 import math
 import os
 import shutil
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -27,18 +29,26 @@ from transformers import (
     TrainingArguments,
 )
 
+logger = logging.getLogger(__name__)
+
 
 class CocoHFDataset(Dataset):
     """HF-ready dataset from COCO JSON and image directory."""
 
     def __init__(
-        self, images_dir: str, ann_json: str, processor: Any, keep_crowd: bool = False
+        self,
+        images_dir: str,
+        ann_json: str,
+        processor: Any,
+        label2id: dict[str, int],
+        keep_crowd: bool = False,
     ) -> None:
         self.images_dir = images_dir
         self.coco = COCO(ann_json)
         self.processor = processor
         self.keep_crowd = keep_crowd
         self.img_ids: list[int] = list(self.coco.imgs.keys())
+        self.cat_to_class = coco_category_to_class(self.coco, label2id)
 
     def __len__(self) -> int:
         return len(self.img_ids)
@@ -53,6 +63,7 @@ class CocoHFDataset(Dataset):
         anns = self.coco.loadAnns(ann_ids)
         if not self.keep_crowd:
             anns = [a for a in anns if int(a.get("iscrowd", 0)) == 0]
+        anns = [a for a in anns if int(a["category_id"]) in self.cat_to_class]
         encoding = self.processor(
             image,
             annotations={
@@ -60,7 +71,7 @@ class CocoHFDataset(Dataset):
                 "annotations": [
                     {
                         "bbox": a["bbox"],
-                        "category_id": int(a["category_id"]),
+                        "category_id": self.cat_to_class[int(a["category_id"])],
                         "area": float(a.get("area", a["bbox"][2] * a["bbox"][3])),
                         "iscrowd": int(a.get("iscrowd", 0)),
                     }
@@ -95,11 +106,58 @@ def build_label_maps(ds: CocoDataset) -> tuple[dict[int, str], dict[str, int]]:
     return id2label, label2id
 
 
+def coco_category_to_class(coco: COCO, label2id: dict[str, int]) -> dict[int, int]:
+    """Map each COCO category id to the model class index, by category name.
+
+    COCO category ids are not guaranteed to match the model's class indices (they
+    may be 1-based or ordered differently per dataset version). An id equal to
+    num_labels would silently be treated as background by the RT-DETR loss.
+    """
+    mapping: dict[int, int] = {}
+    unknown: list[str] = []
+    for cat_id, cat in coco.cats.items():
+        name = cat["name"]
+        if name in label2id:
+            mapping[int(cat_id)] = label2id[name]
+        else:
+            unknown.append(name)
+    if unknown:
+        logger.warning(
+            "COCO categories not in the training labelmap, their boxes are ignored: %s",
+            unknown,
+        )
+    if not mapping:
+        raise ValueError(
+            f"No COCO category matches the training labelmap {sorted(label2id)}"
+        )
+    return mapping
+
+
+def log_class_distribution(ds: CocoDataset, id2label: dict[int, str]) -> None:
+    """Log the number of training boxes per class, to make imbalance visible."""
+    coco = COCO(ds.coco_file_path)
+    names = {cid: c["name"] for cid, c in coco.cats.items()}
+    counts = Counter(names[a["category_id"]] for a in coco.anns.values())
+    data = {name: int(counts.get(name, 0)) for name in id2label.values()}
+    logger.info("Training boxes per class: %s", data)
+    empty = [name for name, n in data.items() if n == 0]
+    if empty:
+        logger.warning(
+            "Classes with no training box, they cannot be learned: %s", empty
+        )
+
+
 def load_processor_and_model(
-    hf_ckpt: str, num_labels: int, id2label: dict[int, str], label2id: dict[str, int]
+    hf_ckpt: str,
+    num_labels: int,
+    id2label: dict[int, str],
+    label2id: dict[str, int],
+    image_size: int = 640,
 ):
     """Instantiate processor and model for object detection with a custom label space."""
-    processor = AutoImageProcessor.from_pretrained(hf_ckpt)
+    processor = AutoImageProcessor.from_pretrained(
+        hf_ckpt, size={"height": image_size, "width": image_size}
+    )
     model = AutoModelForObjectDetection.from_pretrained(
         hf_ckpt,
         ignore_mismatched_sizes=True,
@@ -111,18 +169,22 @@ def load_processor_and_model(
 
 
 def build_datasets(
-    datasets: DatasetCollection[CocoDataset], processor: Any
+    datasets: DatasetCollection[CocoDataset],
+    processor: Any,
+    label2id: dict[str, int],
 ) -> tuple[CocoHFDataset, CocoHFDataset]:
     """Create train and validation datasets from a DatasetCollection."""
     train_ds = CocoHFDataset(
         images_dir=datasets["train"].images_dir,
         ann_json=datasets["train"].coco_file_path,
         processor=processor,
+        label2id=label2id,
     )
     val_ds = CocoHFDataset(
         images_dir=datasets["val"].images_dir,
         ann_json=datasets["val"].coco_file_path,
         processor=processor,
+        label2id=label2id,
     )
     return train_ds, val_ds
 
