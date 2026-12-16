@@ -1,16 +1,16 @@
 override_outputs = true
 
-[auth]
-organization_name = "test-account"
-env = "STAGING"
-
 [job]
 type = "DATASET_VERSION_CREATION"
 
 [inputs]
 output_dataset_version_name = "Video_sliced"
-datalake_id = "019a5df4-9465-7683-9f74-c3182e498288"
+datalake_id = "01a1ef8d-f022-72ee-bcd3-39c00701804e"  # default datalake of Picsellia_CI
 frames_per_segment = "50"
 
 [input.dataset_version]
-id = "019f21dd-6102-76f2-bafb-4658d00a5c31"
+id = "01a1f44f-c6ab-736e-a821-87dd4caf9a54"
+name = "fixture-v1"
+origin_name = "ci-split_video"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44f-c639-7498-894f-a0ca8df23841/version/01a1f44f-c6ab-736e-a821-87dd4caf9a54/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Logistics - Port Spreader), source version 01a1c647-ece1-73dc-93f9-5ef7e071be9e

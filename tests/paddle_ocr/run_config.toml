@@ -1,3 +1,4 @@
+# ci-skip: no OCR dataset available yet (on hold)
 override_outputs = true
 
 [job]

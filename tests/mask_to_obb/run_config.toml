@@ -3,13 +3,12 @@ override_outputs = true
 [job]
 type = "DATASET_VERSION_CREATION"
 
-[auth]
-organization_name = "test-account"
-env = "STAGING"
-host = "https://staging.picsellia.com"
-
 [input.dataset_version]
-id = "019e5ded-a54b-71f3-bf79-ff3865fae24b"
+id = "01a1f44d-2c4a-7267-aea1-c7764b1586dd"
+name = "fixture-v1"
+origin_name = "ci-mask_to_obb"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44d-2bf2-77f0-b86e-6403717f935e/version/01a1f44d-2c4a-7267-aea1-c7764b1586dd/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Forestry - Wood Log Segmentation), source version 01a1c657-8043-7040-b969-f8991907124a
 
 [output.dataset_version]
 name = "test_mask_to_obb"
