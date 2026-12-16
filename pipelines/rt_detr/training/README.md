@@ -53,8 +53,10 @@ Shorter training for rapid iteration.
 **What it does**: Number of complete passes through the training dataset.
 
 **Type**: Integer
-**Default**: `3`
-**Recommended range**: `10` to `100`
+**Default**: `50`
+**Recommended range**: `30` to `100`
+
+**Note**: DETR-style models need many optimisation steps. With too few epochs, the model only becomes confident on the dominant / easiest class and looks like it predicts a single class.
 
 **Example**:
 ```toml
@@ -140,6 +142,32 @@ model_name = "PekingU/rtdetr_v2_r18vd"
 # Most accurate model
 model_name = "PekingU/rtdetr_v2_r101vd"
 ```
+
+---
+
+### 🟢 Optimiser Parameters
+
+#### `learning_rate`
+**What it does**: AdamW learning rate (alias: `lr`).
+
+**Type**: Float
+**Default**: `1e-4` (RT-DETR reference value)
+
+---
+
+#### `weight_decay`
+**What it does**: AdamW weight decay.
+
+**Type**: Float
+**Default**: `1e-4`
+
+---
+
+#### `warmup_ratio`
+**What it does**: Fraction of training steps used for the linear learning-rate warmup.
+
+**Type**: Float
+**Default**: `0.05`
 
 ---
 
@@ -304,6 +332,17 @@ RT-DETR is evaluated using:
 2. Are annotations correct and complete?
 3. Is dataset large enough? (RT-DETR needs more data than YOLO)
 4. Try training for more epochs (50-100+)
+
+---
+
+### Issue: Model Predicts Only One Class
+
+Usually under-training: the model is only confident on the dominant class, while the other classes stay below the display / deployment confidence threshold.
+
+**Check**:
+1. Number of optimisation steps: `epochs × train_images / batch_size` should be in the thousands, not tens
+2. Training loss still dropping at the last epoch → train longer
+3. Class distribution in the logs (`Training boxes per class`) → very rare classes need more data
 
 ---
 
