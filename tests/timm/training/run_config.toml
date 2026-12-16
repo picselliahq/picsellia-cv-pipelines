@@ -1,0 +1,30 @@
+override_outputs = true
+
+[job]
+type = "TRAINING"
+
+[auth]
+organization_name = "test-account"
+env = "STAGING"
+
+# CLASSIFICATION dataset version also used by tests/dinov2/training
+[input.train_dataset_version]
+id = "01892b87-f7a7-77f6-9ab8-489213c64f3d"
+
+# timm-classification / v1, created by the staging deploy of this pipeline
+[input.model_version]
+id = "01a2741b-d0e5-712d-8822-45e6128fac38"
+
+[output.experiment]
+name = "test-1"
+project_name = "test-timm-classification"
+
+[hyperparameters]
+epochs = 2
+batch_size = 8
+image_size = 128
+backbone = "efficientnet_b0"
+# the CI HF_TOKEN is invalid (401 on every Hugging Face download, where timm weights live)
+pretrained_backbone = true
+learning_rate = 1e-3
+transfer_learning = false

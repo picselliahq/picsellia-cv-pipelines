@@ -1,0 +1,16 @@
+[project]
+name = "training"
+version = "0.1.0"
+description = "timm single-label image classification training pipeline"
+requires-python = ">=3.10"
+
+dependencies = [
+    "picsellia>=6.37.0",
+    "picsellia-pipelines-cli",
+    "picsellia-cv-engine",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "timm>=1.0.0",
+    # picsellia-cv-engine imports cv2 without declaring opencv-python: keep it installed.
+    "opencv-python>=4.11.0.86",
+]
