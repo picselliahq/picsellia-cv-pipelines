@@ -33,7 +33,11 @@ ARG REBUILD_PICSELLIA
 # --- External clone ---
 RUN git clone https://github.com/PaddlePaddle/PaddleOCR.git --branch release/2.8 ./paddle_ocr/PaddleOCR
 
-RUN uv sync --python=$(which python3.10) --project paddle_ocr
+# --no-dev leaves out the CPU build of paddle, the GPU one must match the CUDA version of the base image
+RUN uv sync --no-dev --python=$(which python3.10) --project paddle_ocr && \
+    uv pip install --python paddle_ocr/.venv/bin/python \
+        "paddlepaddle-gpu==2.6.1.post117" \
+        --find-links https://www.paddlepaddle.org.cn/whl/linux/mkl/avx/stable.html
 
 # --- Workspace and env ---
 RUN mkdir -p /workspace /root && chmod -R 777 /workspace /root

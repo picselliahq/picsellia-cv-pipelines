@@ -4,15 +4,25 @@ override_outputs = true
 type = "TRAINING"
 
 [auth]
-organization_name = "SoniaGrh"
-env = "PROD"
+organization_name = "test-account"
+env = "STAGING"
 
+# OBJECT_DETECTION dataset version also used by tests/rt_detr/training. Its rectangles have
+# no transcription (there is no OCR dataset in this organization): this only checks that the
+# pipeline runs, not that it learns to read
 [input.train_dataset_version]
-id = "01907372-2672-7196-bd2a-801ed9e9ac60"
+id = "01892b88-8dac-7664-96ee-16d05aa599c9"
 
 [input.model_version]
-id = "0190828c-db20-7243-b321-2c9c66424ee7"
+name = "paddle_ocr"
+origin_name = "PaddleOCR"
 
 [output.experiment]
 name = "test-paddle-ocr"
 project_name = "test-paddle-ocr"
+
+[hyperparameters]
+# the test environment has the CPU build of Paddle, see pipelines/paddle_ocr/pyproject.toml
+device = "cpu"
+"bbox/epoch" = 1
+"text/epoch" = 1
