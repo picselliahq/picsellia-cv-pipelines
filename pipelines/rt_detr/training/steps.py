@@ -22,6 +22,7 @@ from utils.steps_utils import (
     build_training_args,
     hf_collate,
     load_processor_and_model,
+    log_class_distribution,
     run_inference_on_asset,
     save_and_upload_artifacts,
 )
@@ -35,21 +36,23 @@ def train(
     ctx = Pipeline.get_active_context()
     hp = ctx.hyperparameters
     id2label, label2id = build_label_maps(ds=picsellia_datasets["train"])
+    log_class_distribution(picsellia_datasets["train"], id2label)
     processor, model = load_processor_and_model(
         hf_ckpt=hp.model_name,
         num_labels=len(id2label),
         id2label=id2label,
         label2id=label2id,
+        image_size=hp.image_size,
     )
-    train_ds, val_ds = build_datasets(picsellia_datasets, processor)
+    train_ds, val_ds = build_datasets(picsellia_datasets, processor, label2id)
     out_dir = os.path.join(picsellia_model.results_dir, picsellia_model.name)
     args = build_training_args(
         out_dir=out_dir,
         batch_size=hp.batch_size,
         epochs=hp.epochs,
-        learning_rate=getattr(hp, "learning_rate", 5e-5),
-        weight_decay=getattr(hp, "weight_decay", 0.05),
-        warmup_ratio=getattr(hp, "warmup_ratio", 0.05),
+        learning_rate=hp.learning_rate,
+        weight_decay=hp.weight_decay,
+        warmup_ratio=hp.warmup_ratio,
         workers=int(os.getenv("WORKERS", "4")),
     )
     trainer = Trainer(
@@ -76,7 +79,8 @@ def evaluate(
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device).eval()
     ds = picsellia_datasets["test"]
-    id2label, _ = build_label_maps(ds)
+    # Class indices are those of the trained head, not of the test dataset version.
+    id2label = {int(k): v for k, v in model.config.id2label.items()}
     predictions: list[PicselliaRectanglePrediction] = []
     for asset in ds.assets:
         pred = run_inference_on_asset(
