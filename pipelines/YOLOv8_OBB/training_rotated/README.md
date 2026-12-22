@@ -83,7 +83,8 @@ load_coco_datasets ──► prepare_obb_dataset ──► YOLO(...).train ─�
   - 3 datasets (`train`, `val`, `test`) → used as-is.
 - **Pretrained weights**: a YOLOv8 **OBB** checkpoint attached to the base
   model version as the file named `pretrained-weights`.
-- **Model version `inference_type`**: `OBJECT_DETECTION`.
+- **Model version `inference_type`**: `OBJECT_DETECTION`. The pipeline deploys to
+  `YOLOv8-OBB` / `v1-rotated`; `v1` belongs to `YOLOv8_OBB/training`.
 
 Hyperparameters and augmentations are the same as `YOLOv8_OBB/training`
 (full `UltralyticsHyperParameters` + `UltralyticsAugmentationParameters`

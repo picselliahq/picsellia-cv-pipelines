@@ -13,8 +13,43 @@ parameters_class = "utils/parameters.py:TrainingHyperParameters"
 image_name = "picsellia/training-yolov8-obb-rotated"
 image_tag = "1.0"
 
+# v1 belongs to YOLOv8_OBB/training (polygon datasets, SEGMENTATION).
 [model_version]
-name = "v1"
+name = "v1-rotated"
 origin_name = "YOLOv8-OBB"
 framework = "ONNX"
 inference_type = "OBJECT_DETECTION"
+description = '''
+# YOLOv8 OBB on rotated rectangles
+
+Trains a YOLOv8 oriented bounding box detector on the **rotated rectangles** of OBJECT_DETECTION dataset versions. For datasets annotated with polygons, use version `v1` of this model.
+
+- **Pretrained weights**: a YOLOv8 **OBB** checkpoint (`yolov8n-obb.pt` to `yolov8x-obb.pt`), attached as the file `pretrained-weights`.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Output**: `best-model` (PyTorch checkpoint).
+- **Metrics**: precision, recall, mAP50 and mAP50-95 on the test split, computed with rotated IoU. Test predictions are sent as rotated evaluations.
+
+Parameters and input format: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/YOLOv8_OBB/training_rotated/README.md).
+'''
+tags = ["yolov8", "object-detection", "obb"]
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One OBJECT_DETECTION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two OBJECT_DETECTION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val", test = "OBJECT_DETECTION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three OBJECT_DETECTION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION training split", val = "OBJECT_DETECTION validation split", test = "OBJECT_DETECTION test split" }
