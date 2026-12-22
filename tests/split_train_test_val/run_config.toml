@@ -11,11 +11,9 @@ ratio_train = 0.5
 ratio_test = 0.25
 ratio_val = 0.25
 
-
-[auth]
-organization_name = "test-account"
-env = "STAGING"
-host = "https://staging.picsellia.com"
-
 [input.dataset_version]
-id = "019e7456-e66f-741e-8f0b-25164286d144"
+id = "01a1f44c-3871-72ff-91cb-d604d6cb41a7"
+name = "fixture-v1"
+origin_name = "ci-split_train_test_val"
+url = "https://staging.picsellia.com/01a1ef8d-f00b-726e-a555-3d6fdc81f83f/dataset/01a1f44c-3803-77d9-a1b6-e1ab38b68713/version/01a1f44c-3871-72ff-91cb-d604d6cb41a7/assets?offset=0&q=&order_by=-created_at"
+# copied from Demo-Account (Safety - PPE Detection), source version 01a1c692-f4a2-7179-8ac9-f125a6e820e9
