@@ -1,0 +1,19 @@
+[project]
+name = "training"
+version = "0.1.0"
+description = "UNet multiclass semantic segmentation training pipeline (MASK datasets)"
+requires-python = ">=3.10"
+
+dependencies = [
+    # MASK support in the SDK: the MASK dataset version type is unknown in 6.29.0, and
+    # Experiment.add_evaluation(masks=...) is available from 6.37.0.
+    "picsellia>=6.37.0",
+    "picsellia-pipelines-cli",
+    "picsellia-cv-engine",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "segmentation-models-pytorch>=0.3.4",
+    "pycocotools",
+    # picsellia-cv-engine imports cv2 without declaring opencv-python: keep it installed.
+    "opencv-python>=4.11.0.86",
+]
