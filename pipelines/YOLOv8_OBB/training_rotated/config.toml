@@ -58,6 +58,11 @@ The other Ultralytics training and augmentation parameters are available too.
 - Test predictions sent as rotated evaluations
 
 Input format and details: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/YOLOv8_OBB/training_rotated/README.md).
+
+## Links
+
+- Model: https://docs.ultralytics.com/tasks/obb/
+- Source code: https://github.com/ultralytics/ultralytics
 '''
 tags = ["yolov8", "object-detection", "obb"]
 
