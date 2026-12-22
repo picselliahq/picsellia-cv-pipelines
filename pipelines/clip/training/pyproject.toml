@@ -5,7 +5,7 @@ description = "CLIP fine-tuning pipeline"
 requires-python = ">=3.10"
 
 dependencies = [
-    "picsellia-pipelines-cli",
+    "picsellia-pipelines-cli>=0.7.8",
     "picsellia-cv-engine[clip]"
 ]
 
