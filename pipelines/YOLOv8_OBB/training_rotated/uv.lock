@@ -512,7 +512,7 @@ wheels = [
 
 [[package]]
 name = "picsellia"
-version = "6.32.0"
+version = "6.37.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
@@ -526,22 +526,22 @@ dependencies = [
     { name = "semantic-version" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2d/cc/33f48607c416e77e68c075922ee7b5d6515d517cd07339494eb94953653b/picsellia-6.32.0.tar.gz", hash = "sha256:647a53518562a52ea8a69ad1a4ec31e66af19056d8ed4f900eb0faa5e3ede18f", size = 128630, upload-time = "2026-05-04T08:40:08.691Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6c/3a/5a6601e5cf08214ff926856f2b93c29bb13e139c74727675d6d82f89b02d/picsellia-6.37.0.tar.gz", hash = "sha256:765e849bdd052991970584413ad5c2ead641c26fa88adc546c1f0721fb0c99a0", size = 144369, upload-time = "2026-10-19T16:06:23.947Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/de/57/61deeb1a7d70058a55dde3f7b0e12fd69413c6030072eee0e72e7770905e/picsellia-6.32.0-py3-none-any.whl", hash = "sha256:f90ead731c2bdae26d8d141ad262f2704cf136c4143ef966b85bd056cfc0fab3", size = 176623, upload-time = "2026-05-04T08:40:06.657Z" },
+    { url = "https://files.pythonhosted.org/packages/94/fb/704ad737431ea920ae738ef4a9c37626d43060338d49fa0bb5dfcc33ada0/picsellia-6.37.0-py3-none-any.whl", hash = "sha256:2cb137163b2b9bedccb14da5c63ee69dd3e25e5ba39c7f7f9fb39460a2f108e1", size = 189656, upload-time = "2026-10-19T16:06:22.189Z" },
 ]
 
 [[package]]
 name = "picsellia-annotations"
-version = "0.13.1"
+version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "xmltodict" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/76/b1/00d286468f0745db23e61aa95e32c29ee758734221ac26f8d2d93df81b3a/picsellia_annotations-0.13.1.tar.gz", hash = "sha256:bec14d459d579ad8faa01f03559a3ab01ba52e20937c86a04a6e3c32efa4e36f", size = 4025, upload-time = "2026-04-29T07:09:31.936Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5e/d7/e71075f01680596c68fcafd59700113d235d3189a7ad04fc3a16e8542fd4/picsellia_annotations-0.14.0.tar.gz", hash = "sha256:baf057e6b0182c5b16a94238239fe3f7f14210bb2450dbf274facbd3e14ecb58", size = 4750, upload-time = "2026-10-19T12:31:10.88Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/08/0223b71e6d80271ea85d4a346a09b66fbff81a0d48c73408c7aa85bf9c49/picsellia_annotations-0.13.1-py3-none-any.whl", hash = "sha256:a1e5c0291dcdc0765573cb9b050e3e8c136fade9e8437e1b0ad6385361be14e3", size = 5770, upload-time = "2026-04-29T07:09:32.923Z" },
+    { url = "https://files.pythonhosted.org/packages/07/d4/fbc27902a0e53fecb4d3e694ce6b59f3f79afbfe2a414cb3205b1487983f/picsellia_annotations-0.14.0-py3-none-any.whl", hash = "sha256:3e6be535b553ed1b4c1659ec2c2cce5c9b7d8f2c10cc0d153b8e0de4eac74d2c", size = 5906, upload-time = "2026-10-19T12:31:09.654Z" },
 ]
 
 [[package]]
@@ -564,7 +564,7 @@ wheels = [
 
 [[package]]
 name = "picsellia-pipelines-cli"
-version = "0.7.4"
+version = "0.7.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dotenv" },
@@ -573,9 +573,9 @@ dependencies = [
     { name = "toml" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3e/fd/cc7562afc5726a5dcc3ee2dce0b3038240f6a3ea18b0449b0a0cd05abcd4/picsellia_pipelines_cli-0.7.4.tar.gz", hash = "sha256:4336b2e7c29de24820813a5d255cb92a239e48e9a8afedc108ab6cbaa8b528bd", size = 72141, upload-time = "2026-06-05T07:10:51.466Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/29/43/765f82bd53f3f7980278793221192c04e7f5d68e356c65b54774caf28633/picsellia_pipelines_cli-0.7.8.tar.gz", hash = "sha256:6689af19a3c8eee379decdb9cd59fae835e832efa0c770a64db1f836274a54e1", size = 88713, upload-time = "2026-12-22T09:52:03.419Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/3d/44da87d51bb3529446b5c755c237f944233f44e5eaaef07ccf85aedd5f79/picsellia_pipelines_cli-0.7.4-py3-none-any.whl", hash = "sha256:739ecf55e4934f9e53103668553b092d7b903f574cb06e090a373c4abef6bf3f", size = 97202, upload-time = "2026-06-05T07:10:52.429Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/f9/b4e9e3b1b258aafa361a9eb52e2fec98d9f9bfbc49a0ad927215b2ef13a5/picsellia_pipelines_cli-0.7.8-py3-none-any.whl", hash = "sha256:aab783d8efe011cad9d16630d0596255438b09f2259c21c19e809473cc291256", size = 108338, upload-time = "2026-12-22T09:52:02.501Z" },
 ]
 
 [[package]]
@@ -1108,7 +1108,7 @@ requires-dist = [
     { name = "numpy" },
     { name = "opencv-python" },
     { name = "picsellia-cv-engine" },
-    { name = "picsellia-pipelines-cli" },
+    { name = "picsellia-pipelines-cli", specifier = ">=0.7.8" },
     { name = "pyyaml" },
     { name = "torch", specifier = "==2.7.1", index = "https://download.pytorch.org/whl/cu118" },
     { name = "torchvision", specifier = "==0.22.1", index = "https://download.pytorch.org/whl/cu118" },

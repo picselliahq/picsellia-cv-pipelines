@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "YOLOv8 OBB training pipeline on rotated rectangles"
 requires-python = ">=3.10,<3.11"
 dependencies = [
-    "picsellia-pipelines-cli",
+    "picsellia-pipelines-cli>=0.7.8",
     "picsellia-cv-engine",
 
     # Make PyTorch explicit; do not let ultralytics pull latest torch.

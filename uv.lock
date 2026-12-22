@@ -484,7 +484,7 @@ dev = [{ name = "pre-commit", specifier = ">=4.2.0" }]
 
 [[package]]
 name = "picsellia-pipelines-cli"
-version = "0.7.7"
+version = "0.7.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dotenv" },
@@ -493,9 +493,9 @@ dependencies = [
     { name = "toml" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/88/e4/c575d3f68aac80c2ad8b35b0a7d83e91ca221ac2b843392a9af6db3e4184/picsellia_pipelines_cli-0.7.7.tar.gz", hash = "sha256:743a93812ed6bd87b192b8fa63aeafbdc06ef7f748ebaff8348479424ca4046f", size = 75264, upload-time = "2026-11-25T15:30:25.011Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/29/43/765f82bd53f3f7980278793221192c04e7f5d68e356c65b54774caf28633/picsellia_pipelines_cli-0.7.8.tar.gz", hash = "sha256:6689af19a3c8eee379decdb9cd59fae835e832efa0c770a64db1f836274a54e1", size = 88713, upload-time = "2026-12-22T09:52:03.419Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/af/1a/25fc41d8941d01a531034506737506214575e1ea5f0dba671e3c8256a61b/picsellia_pipelines_cli-0.7.7-py3-none-any.whl", hash = "sha256:ad07a8aea0050b90af20809c1ecf90d17ebaca45e9ba6a3cadda9fbae0fec22d", size = 100686, upload-time = "2026-11-25T15:30:23.7Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/f9/b4e9e3b1b258aafa361a9eb52e2fec98d9f9bfbc49a0ad927215b2ef13a5/picsellia_pipelines_cli-0.7.8-py3-none-any.whl", hash = "sha256:aab783d8efe011cad9d16630d0596255438b09f2259c21c19e809473cc291256", size = 108338, upload-time = "2026-12-22T09:52:02.501Z" },
 ]
 
 [[package]]
