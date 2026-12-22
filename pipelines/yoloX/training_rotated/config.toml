@@ -57,6 +57,11 @@ OBJECT_DETECTION dataset versions, attached with these aliases:
 - Test predictions sent as rotated evaluations
 
 All parameters and the output format: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yoloX/training_rotated/README.md).
+
+## Links
+
+- Source code: https://github.com/Megvii-BaseDetection/YOLOX
+- Paper: https://arxiv.org/abs/2107.08430
 '''
 tags = ["yolox", "object-detection", "obb"]
 
