@@ -33,6 +33,10 @@ Fine-tunes the timm backbone **`resnet18`** on CLASSIFICATION dataset versions (
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "resnet"]
 
@@ -53,6 +57,10 @@ Fine-tunes the timm backbone **`resnet50`** on CLASSIFICATION dataset versions (
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "resnet"]
 
@@ -73,6 +81,10 @@ Fine-tunes the timm backbone **`resnext50_32x4d`** on CLASSIFICATION dataset ver
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "resnext"]
 
@@ -93,6 +105,10 @@ Fine-tunes the timm backbone **`convnext_tiny`** on CLASSIFICATION dataset versi
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "convnext"]
 
@@ -113,6 +129,10 @@ Fine-tunes the timm backbone **`convnext_small`** on CLASSIFICATION dataset vers
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "convnext"]
 
@@ -133,6 +153,10 @@ Fine-tunes the timm backbone **`convnext_base`** on CLASSIFICATION dataset versi
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "convnext"]
 
@@ -153,6 +177,10 @@ Fine-tunes the timm backbone **`efficientnet_b0`** on CLASSIFICATION dataset ver
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "efficientnet"]
 
@@ -173,6 +201,10 @@ Fine-tunes the timm backbone **`efficientnet_b3`** on CLASSIFICATION dataset ver
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "efficientnet"]
 
@@ -193,6 +225,10 @@ Fine-tunes the timm backbone **`tf_efficientnetv2_s`** on CLASSIFICATION dataset
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "efficientnet"]
 
@@ -213,6 +249,10 @@ Fine-tunes the timm backbone **`mobilenetv3_large_100`** on CLASSIFICATION datas
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "mobilenet"]
 
@@ -233,6 +273,10 @@ Fine-tunes the timm backbone **`regnety_040`** on CLASSIFICATION dataset version
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "regnet"]
 
@@ -253,6 +297,10 @@ Fine-tunes the timm backbone **`vit_small_patch16_224`** on CLASSIFICATION datas
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "vit"]
 
@@ -273,6 +321,10 @@ Fine-tunes the timm backbone **`vit_base_patch16_224`** on CLASSIFICATION datase
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "vit"]
 
@@ -293,6 +345,10 @@ Fine-tunes the timm backbone **`swin_tiny_patch4_window7_224`** on CLASSIFICATIO
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "swin"]
 
@@ -313,6 +369,10 @@ Fine-tunes the timm backbone **`deit_small_patch16_224`** on CLASSIFICATION data
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+
+## Links
+
+- Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "deit"]
 

@@ -1,7 +1,7 @@
 [metadata]
 name = "yolov7_segmentation"
 version = "1.0.1"
-description = ""
+description = "This Picsellia pipeline trains YOLOv7 models for instance segmentation, detecting objects and generating pixel-perfect masks. YOLOv7 combines fast inference with accurate segmentation, making it ideal for real-time applications requiring both object detection and precise boundaries."
 type = "TRAINING"
 
 [execution]
@@ -18,3 +18,74 @@ name = "segmentation"
 origin_name = "YOLOv7"
 framework = "PYTORCH"
 inference_type = "SEGMENTATION"
+description = '''
+# YOLOv7 instance segmentation
+
+This Picsellia pipeline trains YOLOv7 models for instance segmentation, detecting objects and generating pixel-perfect masks. YOLOv7 combines fast inference with accurate segmentation, making it ideal for real-time applications requiring both object detection and precise boundaries.
+
+## Requirements
+
+- Datasets annotated with **polygons**.
+- Three files on the model version: `pretrained-weights`, `config` (model configuration) and `hyperparameters`.
+- A GPU: `device` is `0` by default.
+
+## Datasets
+
+SEGMENTATION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `10` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `lr0` | `0.01` | Initial learning rate |
+| `confidence_threshold` | `0.1` | Minimum score of the predictions sent as evaluations |
+
+The loss weights and augmentations (`mosaic`, `scale`, `fliplr`, ...) can be set too.
+
+## Outputs
+
+- `best-model` (PyTorch checkpoint)
+- Training curves, confusion matrix, and precision / recall / F1 curves
+- Test predictions sent as polygon evaluations
+
+Extended documentation: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yolov7_segmentation/README.md).
+
+## Links
+
+- Source code: https://github.com/WongKinYiu/yolov7
+- Paper: https://arxiv.org/abs/2207.02696
+'''
+tags = ["yolov7", "segmentation"]
+
+[[models]]
+name = "YOLOv7"
+description = "YOLOv7 models."
+tags = ["yolov7"]
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One SEGMENTATION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "SEGMENTATION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two SEGMENTATION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "SEGMENTATION dataset version, split into train / val", test = "SEGMENTATION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three SEGMENTATION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "SEGMENTATION training split", val = "SEGMENTATION validation split", test = "SEGMENTATION test split" }
