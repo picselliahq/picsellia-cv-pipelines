@@ -1,0 +1,38 @@
+override_outputs = true
+
+[job]
+type = "TRAINING"
+
+[hyperparameters]
+architecture = "yolox-x"  # the pretrained-weights below are yolox_x.pth
+epochs = 20
+batch_size = 8
+image_size = 512
+eval_interval = 5
+warmup_epochs = 2
+no_aug_epochs = 5
+
+[augmentations_parameters]
+degrees = 90.0
+flip_ud = 0.5
+
+[export_parameters]
+enable_dynamic_axis = false
+
+[input.train_dataset_version]
+id = "01a27439-6ffe-7737-968a-175e036a9c65"
+name = "fixture-v1"
+origin_name = "ci-YOLOv8_OBB-training_rotated"
+url = "https://staging.picsellia.com/dataset/version/01a27439-6ffe-7737-968a-175e036a9c65"
+# synthetic rotated rectangles (120 images, 505 boxes, 365 rotated), uploaded with
+# offline/upload_fixture.py (the studio and the SDK cannot create them yet)
+
+[input.model_version]
+id = "0196a0f3-37f5-7b20-9f22-c3445452aeba"
+name = "YoloX-x"
+origin_name = "YoloX"
+# the model version of the yoloX/training CI test: pretrained-weights = yolox_x.pth
+
+[output.experiment]
+name = "yolox_obb_rotated_exp1"
+project_name = "ci-out-yoloX-training_rotated"

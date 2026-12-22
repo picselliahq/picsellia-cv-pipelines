@@ -1,0 +1,16 @@
+# Parameters for offline/run_local.py (CPU or Apple GPU)
+[hyperparameters]
+architecture = "yolox-nano"
+epochs = 40
+batch_size = 8
+image_size = 512
+learning_rate = 0.0005
+eval_interval = 10
+warmup_epochs = 3
+no_aug_epochs = 8
+workers = 0
+amp = false
+
+[augmentations_parameters]
+degrees = 90.0
+flip_ud = 0.5

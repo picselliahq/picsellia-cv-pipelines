@@ -1,0 +1,93 @@
+[metadata]
+name = "yoloX/training_rotated"
+version = "1.0.0"
+description = "YOLOX-OBB (KLD loss) training on rotated rectangles."
+type = "TRAINING"
+
+[execution]
+pipeline_script = "pipeline.py"
+requirements_file = "pyproject.toml"
+parameters_class = "utils/parameters.py:TrainingHyperParameters"
+
+[docker]
+image_name = "picsellia/training-yolox-obb-rotated"
+image_tag = "1.0.0"
+
+[model_version]
+name = "v1"
+origin_name = "YOLOX-OBB"
+framework = "PYTORCH"
+inference_type = "OBJECT_DETECTION"
+description = '''
+# YOLOX-OBB: detection of rotated rectangles
+
+YOLOX with an angle branch and the KLD loss, trained on the **rotated rectangles** of OBJECT_DETECTION dataset versions. Polygons and masks of the same datasets are skipped.
+
+## Requirements
+
+- At least one rectangle in the train split.
+- `pretrained-weights`: a YOLOX COCO checkpoint of the same `architecture`. The angle branch always starts from scratch.
+- A GPU is recommended.
+
+## Datasets
+
+OBJECT_DETECTION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `architecture` | `yolox-s` | `yolox-nano` to `yolox-x` |
+| `epochs` | `100` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `eval_interval` | `5` | Epochs between two validations |
+| `prediction_confidence` | `0.25` | Minimum score of the predictions sent as evaluations |
+| `transfer_learning` | `false` | Start from `best_ckpt.pth` of the model version |
+| `degrees` | `10` | Rotation augmentation. Aerial images usually want `90` |
+
+## Outputs
+
+- `best_ckpt.pth` and `last-epoch-ckpt` (PyTorch), `model-latest` (ONNX)
+- `test/precision`, `test/recall`, `test/mAP50`, `test/mAP50-95`, computed with rotated IoU
+- Test predictions sent as rotated evaluations
+
+All parameters and the output format: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yoloX/training_rotated/README.md).
+
+## Links
+
+- Source code: https://github.com/Megvii-BaseDetection/YOLOX
+- Paper: https://arxiv.org/abs/2107.08430
+'''
+tags = ["yolox", "object-detection", "obb"]
+
+# Applied only when deploy creates the model.
+[[models]]
+name = "YOLOX-OBB"
+description = "YOLOX detectors for rotated rectangles (oriented bounding boxes)."
+tags = ["yolox", "object-detection", "obb"]
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One OBJECT_DETECTION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two OBJECT_DETECTION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val", test = "OBJECT_DETECTION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three OBJECT_DETECTION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION training split", val = "OBJECT_DETECTION validation split", test = "OBJECT_DETECTION test split" }
