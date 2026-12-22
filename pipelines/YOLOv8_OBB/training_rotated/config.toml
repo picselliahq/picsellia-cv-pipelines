@@ -17,19 +17,47 @@ image_tag = "1.0"
 [model_version]
 name = "v1-rotated"
 origin_name = "YOLOv8-OBB"
-framework = "ONNX"
+framework = "PYTORCH"
 inference_type = "OBJECT_DETECTION"
 description = '''
 # YOLOv8 OBB on rotated rectangles
 
 Trains a YOLOv8 oriented bounding box detector on the **rotated rectangles** of OBJECT_DETECTION dataset versions. For datasets annotated with polygons, use version `v1` of this model.
 
-- **Pretrained weights**: a YOLOv8 **OBB** checkpoint (`yolov8n-obb.pt` to `yolov8x-obb.pt`), attached as the file `pretrained-weights`.
-- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
-- **Output**: `best-model` (PyTorch checkpoint).
-- **Metrics**: precision, recall, mAP50 and mAP50-95 on the test split, computed with rotated IoU. Test predictions are sent as rotated evaluations.
+## Requirements
 
-Parameters and input format: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/YOLOv8_OBB/training_rotated/README.md).
+- At least one rectangle in the datasets. Polygons and masks are skipped.
+- `pretrained-weights`: a YOLOv8 **OBB** checkpoint (`yolov8n-obb.pt` to `yolov8x-obb.pt`).
+- A GPU: `device` is `cuda:0` by default.
+
+## Datasets
+
+OBJECT_DETECTION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `10` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `patience` | `100` | Epochs without improvement before stopping |
+| `optimizer` | `auto` | Ultralytics optimizer |
+| `validate` | `false` | Validate during training |
+
+The other Ultralytics training and augmentation parameters are available too.
+
+## Outputs
+
+- `best-model` (PyTorch checkpoint)
+- Precision, recall, mAP50 and mAP50-95 on the test split, computed with rotated IoU
+- Test predictions sent as rotated evaluations
+
+Input format and details: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/YOLOv8_OBB/training_rotated/README.md).
 '''
 tags = ["yolov8", "object-detection", "obb"]
 
