@@ -1,7 +1,7 @@
 [metadata]
 name = "clip-training"
 version = "1.0.6"
-description = "This Picsellia pipeline fine-tunes CLIP models using the Hugging Face Transformers library. CLIP learns to understand images through natural language descriptions, enabling zero-shot classification, image-text matching, and semantic search. Extended documentation availble here: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/clip/training/README.md"
+description = "This Picsellia pipeline fine-tunes CLIP models using the Hugging Face Transformers library. CLIP learns to understand images through natural language descriptions, enabling zero-shot classification, image-text matching, and semantic search."
 type = "TRAINING"
 
 [execution]
@@ -18,3 +18,33 @@ name = "v1"
 origin_name = "CLIP"
 framework = "PYTORCH"
 inference_type = "OBJECT_DETECTION"
+description = '''
+# CLIP fine-tuning
+
+This Picsellia pipeline fine-tunes CLIP models using the Hugging Face Transformers library. CLIP learns to understand images through natural language descriptions, enabling zero-shot classification, image-text matching, and semantic search.
+
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+
+Extended documentation: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/clip/training/README.md).
+'''
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "Dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "Dataset version, split into train / val", test = "Dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "Training split", val = "Validation split", test = "Test split" }
