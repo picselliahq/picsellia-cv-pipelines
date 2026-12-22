@@ -1,7 +1,7 @@
 [metadata]
 name = "YOLOv8_OBB"
 version = "1.0"
-description = "Training pipeline using YOLOV8."
+description = "Trains YOLOv8 oriented bounding box models on polygon datasets."
 type = "TRAINING"
 
 [execution]
@@ -18,3 +18,75 @@ name = "v1"
 origin_name = "YOLOv8-OBB"
 framework = "ONNX"
 inference_type = "SEGMENTATION"
+description = '''
+# YOLOv8 OBB on polygons
+
+Trains a YOLOv8 oriented bounding box detector on datasets annotated with **polygons**: each polygon is converted to an oriented box, and predictions are sent back as 4-point polygons.
+
+## Requirements
+
+- Datasets annotated with polygons.
+- `pretrained-weights`: a YOLOv8 **OBB** checkpoint (`yolov8n-obb.pt` to `yolov8x-obb.pt`).
+- A GPU: `device` is `cuda:0` by default.
+
+## Datasets
+
+SEGMENTATION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `10` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `patience` | `100` | Epochs without improvement before stopping |
+| `optimizer` | `auto` | Ultralytics optimizer |
+| `lr0` | `0.01` | Initial learning rate. Ignored when `optimizer` is `auto` |
+| `validate` | `false` | Validate during training |
+
+The other Ultralytics training and augmentation parameters are available too.
+
+## Outputs
+
+- `best-model` (PyTorch checkpoint)
+- Precision, recall, mAP50 and mAP50-95 on the test split
+- Test predictions sent as polygon evaluations
+
+## Links
+
+- Model: https://docs.ultralytics.com/tasks/obb/
+- Source code: https://github.com/ultralytics/ultralytics
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/YOLOv8_OBB/training/README.md
+'''
+tags = ["yolov8", "object-detection", "obb"]
+
+[[models]]
+name = "YOLOv8-OBB"
+description = "YOLOv8 oriented bounding box detectors (Ultralytics)."
+tags = ["yolov8", "object-detection", "obb"]
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One SEGMENTATION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "SEGMENTATION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two SEGMENTATION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "SEGMENTATION dataset version, split into train / val", test = "SEGMENTATION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three SEGMENTATION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "SEGMENTATION training split", val = "SEGMENTATION validation split", test = "SEGMENTATION test split" }

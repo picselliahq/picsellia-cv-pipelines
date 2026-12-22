@@ -18,3 +18,74 @@ name = "v1"
 origin_name = "Mask-RCNN"
 framework = "PYTORCH"
 inference_type = "SEGMENTATION"
+description = '''
+# Mask R-CNN instance segmentation
+
+Trains a torchvision Mask R-CNN (ResNet-50 FPN) on datasets annotated with **polygons**. For MASK datasets, use the model `Mask-RCNN-Mask`.
+
+## Requirements
+
+- Datasets annotated with polygons.
+- Network access for the torchvision COCO weights, or a `checkpoint-latest` file on the model version with `transfer_learning`.
+- A GPU: `device` is `cuda:0` by default.
+
+## Datasets
+
+SEGMENTATION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `10` | Passes over the training split |
+| `batch_size` | `4` | Images per iteration |
+| `image_size` | `800` | Input size |
+| `backbone` | `resnet50` | `resnet50` or `resnet50_v2` |
+| `learning_rate` | `0.0005` | Starting learning rate (SGD) |
+| `lr_scheduler_step_size` | `5` | Epochs between two learning rate reductions |
+| `lr_scheduler_gamma` | `0.1` | Reduction factor |
+| `transfer_learning` | `false` | Start from `checkpoint-latest` of the model version |
+
+## Outputs
+
+- `checkpoint-latest` (PyTorch), `model-latest` (TorchScript)
+- Training and validation losses, `mean_inference_time_ms`
+- Test predictions with a score of at least 0.5, sent as polygon evaluations
+
+## Links
+
+- Model: https://docs.pytorch.org/vision/stable/models/mask_rcnn.html
+- Paper: https://arxiv.org/abs/1703.06870
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/maskrcnn/training/README.md
+'''
+tags = ["mask-rcnn", "segmentation"]
+
+[[models]]
+name = "Mask-RCNN"
+description = "Mask R-CNN instance segmentation (torchvision), trained on polygons."
+tags = ["mask-rcnn", "segmentation"]
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One SEGMENTATION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "SEGMENTATION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two SEGMENTATION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "SEGMENTATION dataset version, split into train / val", test = "SEGMENTATION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three SEGMENTATION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "SEGMENTATION training split", val = "SEGMENTATION validation split", test = "SEGMENTATION test split" }

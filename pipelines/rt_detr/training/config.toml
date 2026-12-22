@@ -18,3 +18,73 @@ name = "v1"
 origin_name = "RT-DETR"
 framework = "PYTORCH"
 inference_type = "OBJECT_DETECTION"
+description = '''
+# RT-DETR v2 object detection
+
+Fine-tunes RT-DETR, a real-time transformer detector, with Hugging Face Transformers.
+
+## Requirements
+
+- Datasets annotated with rectangles.
+- Network access to the Hugging Face Hub: the checkpoint is downloaded at the start.
+- A GPU: `device` is `cuda:0` by default.
+
+## Datasets
+
+OBJECT_DETECTION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `50` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `model_name` | `PekingU/rtdetr_v2_r50vd` | Hugging Face checkpoint to fine-tune |
+| `learning_rate` | `0.0001` | Learning rate |
+| `weight_decay` | `0.0001` | Weight decay |
+| `warmup_ratio` | `0.05` | Share of the training used for the warmup |
+
+## Outputs
+
+- `model-latest` (zip of the Hugging Face weights and processor)
+- Training and validation curves
+- Test predictions with a score of at least 0.25, sent as rectangle evaluations
+
+## Links
+
+- Model: https://huggingface.co/PekingU/rtdetr_v2_r50vd
+- Paper: https://arxiv.org/abs/2407.17140
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/rt_detr/training/README.md
+'''
+tags = ["rt-detr", "object-detection"]
+
+[[models]]
+name = "RT-DETR"
+description = "RT-DETR v2 real-time object detection (Hugging Face transformers)."
+tags = ["rt-detr", "object-detection"]
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One OBJECT_DETECTION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two OBJECT_DETECTION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val", test = "OBJECT_DETECTION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three OBJECT_DETECTION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION training split", val = "OBJECT_DETECTION validation split", test = "OBJECT_DETECTION test split" }

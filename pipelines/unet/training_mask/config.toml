@@ -1,6 +1,23 @@
 [metadata]
 name = "unet-mask-training"
 version = "1.0.0"
+description = "Trains a multiclass UNet on MASK dataset versions."
+type = "TRAINING"
+
+[execution]
+pipeline_script = "pipeline.py"
+requirements_file = "pyproject.toml"
+parameters_class = "utils/parameters.py:TrainingHyperParameters"
+
+[docker]
+image_name = "picsellia/training-unet-mask"
+image_tag = "1.0.0"
+
+[model_version]
+name = "v1"
+origin_name = "UNet-Mask"
+framework = "PYTORCH"
+inference_type = "MASK"
 description = '''
 # UNet multiclass segmentation training for MASK datasets
 
@@ -65,23 +82,19 @@ The classes come from the `train` split. A class that only exists in `val` or `t
 `mIoU` and `mDice` average the foreground classes that exist in the ground truth or are predicted; the background IoU is reported apart. Test metrics are computed at the original image resolution.
 
 The evaluations sent to Picsellia are one mask per predicted class and image, scored with the mean class probability over the mask.
+
+## Links
+
+- Source code: https://github.com/qubvel-org/segmentation_models.pytorch
+- Paper: https://arxiv.org/abs/1505.04597
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/unet/training_mask/README.md
 '''
-type = "TRAINING"
+tags = ["unet", "semantic-segmentation", "mask"]
 
-[execution]
-pipeline_script = "pipeline.py"
-requirements_file = "pyproject.toml"
-parameters_class = "utils/parameters.py:TrainingHyperParameters"
-
-[docker]
-image_name = "picsellia/training-unet-mask"
-image_tag = "1.0.0"
-
-[model_version]
-name = "v1"
-origin_name = "UNet-Mask"
-framework = "PYTORCH"
-inference_type = "MASK"
+[[models]]
+name = "UNet-Mask"
+description = "UNet multiclass semantic segmentation (segmentation_models_pytorch), trained on MASK datasets."
+tags = ["unet", "semantic-segmentation", "mask"]
 
 [dataset_constraints]
 required = true

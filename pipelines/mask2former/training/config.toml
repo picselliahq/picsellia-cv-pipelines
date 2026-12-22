@@ -1,6 +1,23 @@
 [metadata]
 name = "mask2former-training"
 version = "1.0.0"
+description = "Trains Mask2Former on MASK dataset versions."
+type = "TRAINING"
+
+[execution]
+pipeline_script = "pipeline.py"
+requirements_file = "pyproject.toml"
+parameters_class = "utils/parameters.py:TrainingHyperParameters"
+
+[docker]
+image_name = "picsellia/training-mask2former"
+image_tag = "1.0.0"
+
+[model_version]
+name = "v1"
+origin_name = "Mask2Former"
+framework = "PYTORCH"
+inference_type = "MASK"
 description = '''
 # Mask2Former training for MASK datasets
 
@@ -142,23 +159,20 @@ The evaluations in Picsellia only contain the masks with a score above `score_th
 - With `patience`, only evaluated epochs count: set a `val_map_every` that evaluates often enough.
 - Images are stretched to a square: very elongated images lose their aspect ratio. Masks are resized back to the original size for the metrics and evaluations.
 - The Hugging Face checkpoints are published under their own license: check it for your use case.
+
+## Links
+
+- Model: https://huggingface.co/facebook/mask2former-swin-tiny-coco-instance
+- Source code: https://github.com/facebookresearch/Mask2Former
+- Paper: https://arxiv.org/abs/2112.01527
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/mask2former/training/README.md
 '''
-type = "TRAINING"
+tags = ["mask2former", "instance-segmentation", "mask"]
 
-[execution]
-pipeline_script = "pipeline.py"
-requirements_file = "pyproject.toml"
-parameters_class = "utils/parameters.py:TrainingHyperParameters"
-
-[docker]
-image_name = "picsellia/training-mask2former"
-image_tag = "1.0.0"
-
-[model_version]
-name = "v1"
-origin_name = "Mask2Former"
-framework = "PYTORCH"
-inference_type = "MASK"
+[[models]]
+name = "Mask2Former"
+description = "Mask2Former instance segmentation (Hugging Face transformers), trained on MASK datasets."
+tags = ["mask2former", "instance-segmentation", "mask"]
 
 [dataset_constraints]
 required = true
