@@ -6,7 +6,7 @@ requires-python = ">=3.10"
 
 dependencies = [
     "picsellia>=6.37.0",
-    "picsellia-pipelines-cli",
+    "picsellia-pipelines-cli>=0.7.8",
     "picsellia-cv-engine",
     "torch>=2.0.0",
     "torchvision>=0.15.0",
