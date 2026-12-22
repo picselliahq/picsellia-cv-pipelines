@@ -23,10 +23,41 @@ description = '''
 
 This Picsellia pipeline trains YOLOv7 models for instance segmentation, detecting objects and generating pixel-perfect masks. YOLOv7 combines fast inference with accurate segmentation, making it ideal for real-time applications requiring both object detection and precise boundaries.
 
-- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) SEGMENTATION dataset versions.
+## Requirements
+
+- Datasets annotated with **polygons**.
+- Three files on the model version: `pretrained-weights`, `config` (model configuration) and `hyperparameters`.
+- A GPU: `device` is `0` by default.
+
+## Datasets
+
+SEGMENTATION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `10` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `lr0` | `0.01` | Initial learning rate |
+| `confidence_threshold` | `0.1` | Minimum score of the predictions sent as evaluations |
+
+The loss weights and augmentations (`mosaic`, `scale`, `fliplr`, ...) can be set too.
+
+## Outputs
+
+- `best-model` (PyTorch checkpoint)
+- Training curves, confusion matrix, and precision / recall / F1 curves
+- Test predictions sent as polygon evaluations
 
 Extended documentation: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yolov7_segmentation/README.md).
 '''
+tags = ["yolov7", "segmentation"]
 
 [dataset_constraints]
 required = true
