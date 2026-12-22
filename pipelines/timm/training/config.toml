@@ -27,7 +27,9 @@ description = '''
 Fine-tunes the timm backbone **`resnet18`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -45,7 +47,9 @@ description = '''
 Fine-tunes the timm backbone **`resnet50`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -63,7 +67,9 @@ description = '''
 Fine-tunes the timm backbone **`resnext50_32x4d`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -81,7 +87,9 @@ description = '''
 Fine-tunes the timm backbone **`convnext_tiny`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -99,7 +107,9 @@ description = '''
 Fine-tunes the timm backbone **`convnext_small`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -117,7 +127,9 @@ description = '''
 Fine-tunes the timm backbone **`convnext_base`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -135,7 +147,9 @@ description = '''
 Fine-tunes the timm backbone **`efficientnet_b0`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -153,7 +167,9 @@ description = '''
 Fine-tunes the timm backbone **`efficientnet_b3`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -171,7 +187,9 @@ description = '''
 Fine-tunes the timm backbone **`tf_efficientnetv2_s`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -189,7 +207,9 @@ description = '''
 Fine-tunes the timm backbone **`mobilenetv3_large_100`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -207,7 +227,9 @@ description = '''
 Fine-tunes the timm backbone **`regnety_040`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -225,7 +247,9 @@ description = '''
 Fine-tunes the timm backbone **`vit_small_patch16_224`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -243,7 +267,9 @@ description = '''
 Fine-tunes the timm backbone **`vit_base_patch16_224`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -261,7 +287,9 @@ description = '''
 Fine-tunes the timm backbone **`swin_tiny_patch4_window7_224`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
@@ -279,7 +307,9 @@ description = '''
 Fine-tunes the timm backbone **`deit_small_patch16_224`** on CLASSIFICATION dataset versions (single-label: one class per image).
 
 - **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
 - **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
 - **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
 
 Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
