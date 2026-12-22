@@ -1,0 +1,347 @@
+[metadata]
+name = "timm-classification-training"
+version = "1.0.0"
+description = "Single-label image classification training with any timm backbone."
+type = "TRAINING"
+
+[execution]
+pipeline_script = "pipeline.py"
+requirements_file = "pyproject.toml"
+parameters_class = "utils/parameters.py:TrainingHyperParameters"
+
+[docker]
+image_name = "picsellia/training-timm"
+image_tag = "1.0.0"
+
+# One model version per supported backbone: the version name is the timm model name.
+# With the default `backbone = "auto"`, the pipeline trains the backbone named by the attached model version.
+
+[[model_versions]]
+name = "resnet18"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# resnet18
+
+Fine-tunes the timm backbone **`resnet18`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "resnet"]
+
+[[model_versions]]
+name = "resnet50"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# resnet50
+
+Fine-tunes the timm backbone **`resnet50`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "resnet"]
+
+[[model_versions]]
+name = "resnext50_32x4d"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# resnext50_32x4d
+
+Fine-tunes the timm backbone **`resnext50_32x4d`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "resnext"]
+
+[[model_versions]]
+name = "convnext_tiny"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# convnext_tiny
+
+Fine-tunes the timm backbone **`convnext_tiny`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "convnext"]
+
+[[model_versions]]
+name = "convnext_small"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# convnext_small
+
+Fine-tunes the timm backbone **`convnext_small`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "convnext"]
+
+[[model_versions]]
+name = "convnext_base"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# convnext_base
+
+Fine-tunes the timm backbone **`convnext_base`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "convnext"]
+
+[[model_versions]]
+name = "efficientnet_b0"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# efficientnet_b0
+
+Fine-tunes the timm backbone **`efficientnet_b0`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "efficientnet"]
+
+[[model_versions]]
+name = "efficientnet_b3"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# efficientnet_b3
+
+Fine-tunes the timm backbone **`efficientnet_b3`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "efficientnet"]
+
+[[model_versions]]
+name = "tf_efficientnetv2_s"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# tf_efficientnetv2_s
+
+Fine-tunes the timm backbone **`tf_efficientnetv2_s`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "efficientnet"]
+
+[[model_versions]]
+name = "mobilenetv3_large_100"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# mobilenetv3_large_100
+
+Fine-tunes the timm backbone **`mobilenetv3_large_100`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "mobilenet"]
+
+[[model_versions]]
+name = "regnety_040"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# regnety_040
+
+Fine-tunes the timm backbone **`regnety_040`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "regnet"]
+
+[[model_versions]]
+name = "vit_small_patch16_224"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# vit_small_patch16_224
+
+Fine-tunes the timm backbone **`vit_small_patch16_224`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "vit"]
+
+[[model_versions]]
+name = "vit_base_patch16_224"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# vit_base_patch16_224
+
+Fine-tunes the timm backbone **`vit_base_patch16_224`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "vit"]
+
+[[model_versions]]
+name = "swin_tiny_patch4_window7_224"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# swin_tiny_patch4_window7_224
+
+Fine-tunes the timm backbone **`swin_tiny_patch4_window7_224`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "swin"]
+
+[[model_versions]]
+name = "deit_small_patch16_224"
+origin_name = "timm-classification"
+framework = "PYTORCH"
+inference_type = "CLASSIFICATION"
+description = '''
+# deit_small_patch16_224
+
+Fine-tunes the timm backbone **`deit_small_patch16_224`** on CLASSIFICATION dataset versions (single-label: one class per image).
+
+- **Backbone**: with the default `backbone = "auto"`, the name of this version is the backbone trained. `pretrained_backbone` starts from the timm weights.
+- **Requirements**: CLASSIFICATION datasets only, any other type stops the training. A GPU is strongly recommended.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Main parameters**: `epochs` (30), `batch_size` (32), `image_size` (224), `learning_rate` (0.0001), `transfer_learning` (false), `patience` (0, no early stopping).
+- **Outputs**: `checkpoint-latest` (PyTorch), `model-latest` (TorchScript), `model-metadata` and `classification-metrics`.
+
+Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/timm/training/README.md).
+'''
+tags = ["timm", "classification", "deit"]
+
+# Applied only when deploy creates the model.
+[[models]]
+name = "timm-classification"
+description = "timm image classifiers (single-label), one version per backbone."
+tags = ["timm", "classification"]
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = '''
+One CLASSIFICATION dataset version, alias `train`. It is split at random into **train / val / test**: 80 % / 10 % / 10 % with the default `train_set_split_ratio`.'''
+aliases = ["train"]
+alias_descriptions = { train = "CLASSIFICATION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = '''
+Two CLASSIFICATION dataset versions, aliases `train` and `test`. `train` is split into **train / val**; `test` is used as it is.'''
+aliases = ["train", "test"]
+alias_descriptions = { train = "CLASSIFICATION dataset version, split into train / val", test = "CLASSIFICATION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = '''
+Three CLASSIFICATION dataset versions, aliases `train`, `val` and `test`. Each is used as it is.'''
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "CLASSIFICATION training split", val = "CLASSIFICATION validation split", test = "CLASSIFICATION test split" }
