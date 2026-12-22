@@ -23,12 +23,40 @@ description = '''
 
 YOLOX with an angle branch and the KLD loss, trained on the **rotated rectangles** of OBJECT_DETECTION dataset versions. Polygons and masks of the same datasets are skipped.
 
-- **Architecture**: `architecture` parameter, `yolox-nano` to `yolox-x` (default `yolox-s`). It must match the `pretrained-weights` file of the model version, when there is one.
-- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
-- **Outputs**: `best_ckpt.pth`, `last-epoch-ckpt` and `model-latest` (ONNX).
-- **Metrics**: `test/precision`, `test/recall`, `test/mAP50` and `test/mAP50-95`, computed with rotated IoU. Test predictions are sent as rotated evaluations.
+## Requirements
 
-Parameters and output format: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yoloX/training_rotated/README.md).
+- At least one rectangle in the train split.
+- `pretrained-weights`: a YOLOX COCO checkpoint of the same `architecture`. The angle branch always starts from scratch.
+- A GPU is recommended.
+
+## Datasets
+
+OBJECT_DETECTION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `architecture` | `yolox-s` | `yolox-nano` to `yolox-x` |
+| `epochs` | `100` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `eval_interval` | `5` | Epochs between two validations |
+| `prediction_confidence` | `0.25` | Minimum score of the predictions sent as evaluations |
+| `transfer_learning` | `false` | Start from `best_ckpt.pth` of the model version |
+| `degrees` | `10` | Rotation augmentation. Aerial images usually want `90` |
+
+## Outputs
+
+- `best_ckpt.pth` and `last-epoch-ckpt` (PyTorch), `model-latest` (ONNX)
+- `test/precision`, `test/recall`, `test/mAP50`, `test/mAP50-95`, computed with rotated IoU
+- Test predictions sent as rotated evaluations
+
+All parameters and the output format: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yoloX/training_rotated/README.md).
 '''
 tags = ["yolox", "object-detection", "obb"]
 
