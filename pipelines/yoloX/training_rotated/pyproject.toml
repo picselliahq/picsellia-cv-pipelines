@@ -5,7 +5,7 @@ description = "YOLOX-OBB training pipeline on rotated rectangles"
 requires-python = ">=3.10"
 
 dependencies = [
-    "picsellia-pipelines-cli",
+    "picsellia-pipelines-cli>=0.7.8",
     "picsellia-cv-engine",
     "torch>=2.0.0",
     "torchvision>=0.15.0",
