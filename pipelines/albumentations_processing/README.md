@@ -64,6 +64,39 @@ Strong transformations with added noise for robustness.
 
 ---
 
+## Inputs vs Parameters
+
+| Mechanism | Set when | Examples |
+|-----------|----------|---------|
+| **Inputs** | Launching the job on Picsellia | target dataset version name, datalake |
+| **Parameters** | Configuring the processing | rotation angles, scale range, noise |
+
+---
+
+## 📥 Inputs Reference
+
+Inputs are configured when launching the processing job from the Picsellia platform.
+
+### `target_version_name`
+**What it does**: Name of the output dataset version to create (or reuse if it already exists). The augmented images will be stored in this new version.
+
+**Type**: Text
+**Required**: Yes
+
+**Example**: `augmented_v1`, `rotation_45_scaled`
+
+---
+
+### `datalake`
+**What it does**: The datalake where augmented images will be uploaded before being attached to the output dataset version.
+
+**Type**: Datalake
+**Required**: Yes
+
+Select the datalake from your Picsellia workspace.
+
+---
+
 ## 📋 Complete Parameter Reference
 
 ### 🔵 Rotation Parameters
@@ -224,22 +257,6 @@ add_noise = true
 
 ### 🔵 Storage Parameters
 
-#### `datalake`
-**What it does**: Name of the datalake to store augmented images.
-
-**Type**: String
-**Default**: `"default"`
-
-**Example**:
-```toml
-datalake = "default"
-
-# Custom datalake
-datalake = "augmented-data"
-```
-
----
-
 #### `data_tag`
 **What it does**: Tag to apply to augmented images.
 
@@ -270,7 +287,6 @@ scale_min = 0.85
 scale_max = 1.15
 rotate_prob = 1.0
 add_noise = true
-datalake = "default"
 data_tag = "augmented"
 ```
 
@@ -296,7 +312,6 @@ scale_min = 0.95
 scale_max = 1.05
 rotate_prob = 1.0
 add_noise = true
-datalake = "default"
 data_tag = "medical_augmented"
 ```
 
@@ -320,7 +335,6 @@ scale_min = 0.9
 scale_max = 1.1
 rotate_prob = 1.0
 add_noise = false
-datalake = "default"
 data_tag = "aerial_augmented"
 ```
 
@@ -343,7 +357,6 @@ scale_min = 0.98
 scale_max = 1.02
 rotate_prob = 0.5
 add_noise = false
-datalake = "default"
 data_tag = "product_augmented"
 ```
 
@@ -367,7 +380,6 @@ scale_min = 0.9
 scale_max = 1.1
 rotate_prob = 1.0
 add_noise = true
-datalake = "default"
 data_tag = "street_augmented"
 ```
 
@@ -390,7 +402,6 @@ scale_min = 0.95
 scale_max = 1.05
 rotate_prob = 1.0
 add_noise = true
-datalake = "default"
 data_tag = "document_augmented"
 ```
 
@@ -473,7 +484,7 @@ You can combine both for training or use augmented data separately.
 
 **Check**:
 1. Are parameters within valid ranges?
-2. Is datalake accessible?
+2. Is the selected datalake accessible and correctly configured in Picsellia?
 3. Check pipeline logs
 4. Verify input dataset has images
 
@@ -537,6 +548,8 @@ Clear tags help organize and track different augmentation strategies.
 ## 🚀 Getting Started Checklist
 
 - [ ] Have annotated dataset in Picsellia
+- [ ] Set `target_version_name` input (name for the output dataset version)
+- [ ] Select the target datalake input in the Picsellia processing UI
 - [ ] Decide on rotation range based on domain
 - [ ] Set appropriate scaling range
 - [ ] Decide if noise is beneficial

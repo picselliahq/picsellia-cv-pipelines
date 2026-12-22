@@ -4,7 +4,7 @@
 
 This Picsellia pipeline uses Meta's SAM-3 (Segment Anything Model 3) to generate high-quality polygon segmentation annotations without requiring any training. Simply describe what you want to segment, and SAM-3 will find and create precise polygon masks for those objects across your entire dataset.
 
-## What You'll Get
+## What You'll get
 
 After running this pipeline, your Picsellia dataset will contain:
 - ✅ Precise polygon segmentation masks
@@ -12,7 +12,7 @@ After running this pipeline, your Picsellia dataset will contain:
 - ✅ COCO-format annotations ready for model training
 - ✅ No training required - zero-shot segmentation
 
-## Quick Start Guide
+## Quick start suide
 
 ### 🎯 Single-Class Segmentation
 
@@ -56,7 +56,7 @@ This section explains every parameter you can configure in the pipeline. Paramet
 
 **Type**: Text (string)
 **Default**: None
-**Required**: Yes (unless using `box_prompt`)
+**Required**: Yes
 
 **How to use**:
 - **Single class**: `text_prompt = "car"`
@@ -449,52 +449,6 @@ deduplication_strategy = "keep_larger"
 # Street scenes: Segment people and vehicles separately
 deduplication_strategy = "keep_smaller"
 ```
-
----
-
-### 🔵 Optional Advanced Parameters
-
-#### `box_prompt`
-**What it does**: Restricts segmentation to objects within a specific rectangular region.
-
-**Type**: List of 4 integers
-**Format**: `[x1, y1, x2, y2]` where (x1, y1) is top-left corner, (x2, y2) is bottom-right
-**Default**: `None` (no spatial restriction)
-
-**How to use**:
-```toml
-# Only segment objects in the region x:100-500, y:100-600
-box_prompt = [100, 100, 500, 600]
-```
-
-**When to use**:
-- Ignore objects in certain image areas (e.g., timestamp overlays)
-- Focus on a region of interest
-- Speed up processing by limiting search area
-
-**Can be combined with text prompts**:
-```toml
-text_prompt = "person"
-box_prompt = [100, 100, 800, 600]
-# Only segments persons within the specified box
-```
-
----
-
-#### `label_name`
-**What it does**: Fallback category name when using `box_prompt` without `text_prompt`.
-
-**Type**: Text (string)
-**Default**: `"object"`
-
-**When to use**:
-```toml
-# Segment anything in the box, label it as "region_of_interest"
-box_prompt = [100, 100, 500, 500]
-label_name = "region_of_interest"
-```
-
-**Note**: This parameter is ignored if `text_prompt` is provided.
 
 ---
 

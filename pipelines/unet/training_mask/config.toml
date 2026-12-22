@@ -1,0 +1,108 @@
+[metadata]
+name = "unet-mask-training"
+version = "1.0.0"
+description = '''
+# UNet multiclass segmentation training for MASK datasets
+
+Trains a **UNet** (segmentation_models_pytorch, any encoder it supports, ResNet-34 by default) for **multiclass semantic segmentation** on Picsellia **MASK** dataset versions, and produces a **MASK** model: one mask per class present in the image. The RLE masks of each image are merged into a single class map (0 = background, k + 1 = label k; larger masks are painted first so small objects stay on top). It trains with cross-entropy + Dice, keeps the best epoch (validation mIoU), exports a TorchScript model, evaluates on the test split at full resolution and reports everything to Picsellia.
+
+For SEGMENTATION (polygon) datasets, convert them first with `polygons_to_RLE_mask`.
+
+## Requirements
+
+- Dataset versions of type **MASK** for the train, val and test splits. Any other type stops the training at the start with an explicit error.
+- A GPU is strongly recommended. Mixed precision (`amp`) only applies on GPU.
+- `image_size` must be a multiple of 32.
+
+## Dataset configurations
+
+| Attached datasets | Aliases | How the splits are made |
+|-------------------|---------|-------------------------|
+| 1 | `train` | Random split into train / val / test: 80 % / 10 % / 10 % with the default `train_set_split_ratio` |
+| 2 | `train` and `test` | `train` is split into train / val; `test` is used as it is |
+| 3 | `train`, `val` and `test` | Each dataset is used as it is |
+
+The classes come from the `train` split. A class that only exists in `val` or `test` is ignored while training.
+
+## Parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `30` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `512` | Images are resized to `image_size` x `image_size` for training and inference (aspect ratio is not kept). Multiple of 32 |
+| `encoder` | `resnet34` | Any segmentation_models_pytorch encoder (`resnet18`, `resnet50`, `efficientnet-b1`, ...) |
+| `pretrained_encoder` | `true` | Start from ImageNet encoder weights (downloaded) |
+| `transfer_learning` | `false` | Start from `checkpoint-latest` of the attached model version (same encoder required; the segmentation head is re-initialized if the number of classes differs) |
+| `learning_rate` | `0.001` | AdamW learning rate |
+| `weight_decay` | `0.0001` | AdamW weight decay |
+| `lr_scheduler` | `cosine` | `cosine` (down to 1 %) or `step` (`lr_scheduler_step_size`, `lr_scheduler_gamma`) |
+| `dice_weight` | `0.5` | Loss = (1 - w) * cross-entropy + w * Dice. `0` is pure cross-entropy |
+| `clip_grad_norm` | `1.0` | Maximum gradient norm, `0` disables it |
+| `amp` | `true` | Mixed precision on GPU. Turn it off if the loss becomes NaN |
+| `hflip_prob` / `vflip_prob` | `0.5` / `0.0` | Flip probabilities (train split only) |
+| `keep_best` | `true` | Save the epoch with the best validation mIoU instead of the last |
+| `patience` | `0` | Early stopping after this many epochs without improvement, `0` never stops |
+| `eval_batch_size` | `4` | Images per batch in validation |
+| `min_mask_pixels` | `16` | Smallest predicted class mask sent to Picsellia as an evaluation |
+| `overlay_images` | `8` | Test images logged with the predicted classes drawn on them |
+| `seed` | `0` | Seeds python, numpy, torch, the splits and the augmentations |
+| `export_format` | `torchscript` | The only format supported |
+
+## Outputs
+
+| Artifact | Content |
+|----------|---------|
+| `checkpoint-latest` | PyTorch weights, `num_classes` (with background), `id2label`, `image_size`, `encoder` |
+| `model-latest` | TorchScript model |
+| `model-metadata` | Labels, encoder, image size, input and output format |
+| `mask-metrics` | Test metrics (JSON) |
+
+**TorchScript model**: input RGB float32 `[B, 3, H, W]` in `[0, 1]` of any size (resizing and normalization are inside); output int64 class map `[B, H, W]` at the input size, 0 = background, k + 1 = label k of `labels`.
+
+**Logs**: `train/loss`, `lr`, `epoch_time_s`, `best_epoch`, `best_mIoU`; `val/loss`, `val/mIoU`, `val/mDice`, `val/pixel_accuracy`, `val/IoU_background`; `test/mIoU`, `test/mDice`, `test/pixel_accuracy`, `test/IoU_background`, `test/metrics` (table per class), inference times, `test/prediction_NN` overlays, `export/torchscript_matches_eager`.
+
+`mIoU` and `mDice` average the foreground classes that exist in the ground truth or are predicted; the background IoU is reported apart. Test metrics are computed at the original image resolution.
+
+The evaluations sent to Picsellia are one mask per predicted class and image, scored with the mean class probability over the mask.
+'''
+type = "TRAINING"
+
+[execution]
+pipeline_script = "pipeline.py"
+requirements_file = "pyproject.toml"
+parameters_class = "utils/parameters.py:TrainingHyperParameters"
+
+[docker]
+image_name = "picsellia/training-unet-mask"
+image_tag = "1.0.0"
+
+[model_version]
+name = "v1"
+origin_name = "UNet-Mask"
+framework = "PYTORCH"
+inference_type = "MASK"
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = '''
+One MASK dataset version, attached with the alias `train`. It is split at random into **train / val / test**: 80 % / 10 % / 10 % with the default `train_set_split_ratio`.'''
+aliases = ["train"]
+alias_descriptions = { train = "MASK dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = '''
+Two MASK dataset versions, aliases `train` and `test`. `train` is split into **train / val**; `test` is used as it is.'''
+aliases = ["train", "test"]
+alias_descriptions = { train = "MASK dataset version, split into train / val", test = "MASK dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = '''
+Three MASK dataset versions, aliases `train`, `val` and `test`. Each is used as it is.'''
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "MASK training split", val = "MASK validation split", test = "MASK test split" }
