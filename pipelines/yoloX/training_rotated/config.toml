@@ -18,3 +18,43 @@ name = "v1"
 origin_name = "YOLOX-OBB"
 framework = "PYTORCH"
 inference_type = "OBJECT_DETECTION"
+description = '''
+# YOLOX-OBB: detection of rotated rectangles
+
+YOLOX with an angle branch and the KLD loss, trained on the **rotated rectangles** of OBJECT_DETECTION dataset versions. Polygons and masks of the same datasets are skipped.
+
+- **Architecture**: `architecture` parameter, `yolox-nano` to `yolox-x` (default `yolox-s`). It must match the `pretrained-weights` file of the model version, when there is one.
+- **Datasets**: 1 (`train`), 2 (`train`, `test`) or 3 (`train`, `val`, `test`) dataset versions.
+- **Outputs**: `best_ckpt.pth`, `last-epoch-ckpt` and `model-latest` (ONNX).
+- **Metrics**: `test/precision`, `test/recall`, `test/mAP50` and `test/mAP50-95`, computed with rotated IoU. Test predictions are sent as rotated evaluations.
+
+Parameters and output format: [README](https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yoloX/training_rotated/README.md).
+'''
+tags = ["yolox", "object-detection", "obb"]
+
+# Applied only when deploy creates the model.
+[[models]]
+name = "YOLOX-OBB"
+description = "YOLOX detectors for rotated rectangles (oriented bounding boxes)."
+tags = ["yolox", "object-detection", "obb"]
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One OBJECT_DETECTION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two OBJECT_DETECTION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val", test = "OBJECT_DETECTION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three OBJECT_DETECTION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION training split", val = "OBJECT_DETECTION validation split", test = "OBJECT_DETECTION test split" }
