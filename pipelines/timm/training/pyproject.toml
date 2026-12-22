@@ -14,3 +14,14 @@ dependencies = [
     # picsellia-cv-engine imports cv2 without declaring opencv-python: keep it installed.
     "opencv-python>=4.11.0.86",
 ]
+
+# Pin torch on a CUDA 12.8 build: the PyPI builds need CUDA 13, and with an older
+# NVIDIA driver the training silently falls back to the CPU.
+[tool.uv.sources]
+torch = { index = "pytorch-cu128", marker = "sys_platform == 'linux'" }
+torchvision = { index = "pytorch-cu128", marker = "sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
