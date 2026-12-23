@@ -62,11 +62,13 @@ OBJECT_DETECTION dataset versions, attached with these aliases:
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/rt_detr/training/README.md
 '''
 tags = ["rt-detr", "object-detection"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "RT-DETR"
 description = "RT-DETR v2 real-time object detection (Hugging Face transformers)."
 tags = ["rt-detr", "object-detection"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

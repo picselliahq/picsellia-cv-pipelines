@@ -90,11 +90,13 @@ The evaluations sent to Picsellia are one mask per predicted class and image, sc
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/unet/training_mask/README.md
 '''
 tags = ["unet", "semantic-segmentation", "mask"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "UNet-Mask"
 description = "UNet multiclass semantic segmentation (segmentation_models_pytorch), trained on MASK datasets."
 tags = ["unet", "semantic-segmentation", "mask"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

@@ -64,11 +64,13 @@ Images are resized and cropped to 224 x 224; `image_size` has no effect.
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/dinov2/training/README.md
 '''
 tags = ["dinov2", "classification"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "DINOv2"
 description = "DINOv2 vision transformers (Meta AI), fine-tuned for image classification."
 tags = ["dinov2", "classification"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

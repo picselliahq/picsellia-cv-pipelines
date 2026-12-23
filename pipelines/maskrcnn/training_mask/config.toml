@@ -163,11 +163,13 @@ The evaluations in Picsellia only contain the masks with a score above `score_th
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/maskrcnn/training_mask/README.md
 '''
 tags = ["mask-rcnn", "instance-segmentation", "mask"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "Mask-RCNN-Mask"
 description = "Mask R-CNN instance segmentation (torchvision), trained on MASK datasets."
 tags = ["mask-rcnn", "instance-segmentation", "mask"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

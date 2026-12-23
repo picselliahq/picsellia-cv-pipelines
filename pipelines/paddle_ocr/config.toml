@@ -61,11 +61,13 @@ OBJECT_DETECTION dataset versions, attached with these aliases:
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/paddle_ocr/README.md
 '''
 tags = ["paddleocr", "ocr", "object-detection"]
+thumbnail = "assets/paddle_ocr.png"
 
 [[models]]
 name = "PaddleOCR"
 description = "PaddleOCR text detection and recognition."
 tags = ["paddleocr", "ocr", "object-detection"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true
