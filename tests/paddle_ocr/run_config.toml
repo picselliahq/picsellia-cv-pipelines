@@ -8,7 +8,8 @@ organization_name = "test-account"
 env = "STAGING"
 
 # OBJECT_DETECTION dataset version also used by tests/rt_detr/training. Its rectangles have
-# no transcription (there is no OCR dataset in this organization): this only checks that the
+# no transcription (there is no OCR dataset in this organization), so the label names are used
+# as text: this only checks that the
 # pipeline runs, not that it learns to read
 [input.train_dataset_version]
 id = "01892b88-8dac-7664-96ee-16d05aa599c9"

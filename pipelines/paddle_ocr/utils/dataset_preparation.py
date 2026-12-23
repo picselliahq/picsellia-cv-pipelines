@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 
 import cv2
@@ -11,6 +12,8 @@ from picsellia_cv_engine.core import (
 from .dataset import (
     PaddleOCRDataset,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def write_annotations_file(data, output_path):
@@ -143,6 +146,9 @@ def get_text_annotations(coco: dict, image_directory: str, new_image_directory: 
     """
     Extracts and processes text annotations from the COCO data by cropping images and saving them.
 
+    An annotation without a transcription uses its label name as text, like the bounding box
+    annotations do.
+
     Args:
         coco (Dict): The COCO data containing images, annotations, and categories.
         image_directory (str): The directory containing the original images.
@@ -154,6 +160,7 @@ def get_text_annotations(coco: dict, image_directory: str, new_image_directory: 
     os.makedirs(new_image_directory, exist_ok=True)
     processed_data: list[str] = []
     img_counter = 0
+    missing_transcriptions = 0
 
     for annotation in coco["annotations"]:
         current_image_id = annotation["image_id"]
@@ -170,8 +177,19 @@ def get_text_annotations(coco: dict, image_directory: str, new_image_directory: 
         new_image_path = os.path.join(new_image_directory, new_image_filename)
         cv2.imwrite(new_image_path, warped)
 
-        processed_data.append(f"{new_image_path}\t{annotation['utf8_string']}")
+        text = annotation.get("utf8_string")
+        if not text:
+            missing_transcriptions += 1
+            text = find_category_name(coco["categories"], annotation["category_id"])
+
+        processed_data.append(f"{new_image_path}\t{text}")
         img_counter = img_counter + 1
+
+    if missing_transcriptions:
+        logger.warning(
+            f"{missing_transcriptions} of {img_counter} annotations have no transcription: "
+            "their label name is used as text."
+        )
 
     return processed_data
 
