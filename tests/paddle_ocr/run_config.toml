@@ -4,15 +4,24 @@ override_outputs = true
 type = "TRAINING"
 
 [auth]
-organization_name = "SoniaGrh"
-env = "PROD"
+organization_name = "test-account"
+env = "STAGING"
 
+# "FinTech - Identity Documents OCR", version "test": 150 mock identity documents of MIDV-2020
+# (CC BY-SA 2.5). Every rectangle is a text field and has its transcription
 [input.train_dataset_version]
-id = "01907372-2672-7196-bd2a-801ed9e9ac60"
+id = "01a2a27c-3aa8-770f-a57f-0b2e237be115"
 
 [input.model_version]
-id = "0190828c-db20-7243-b321-2c9c66424ee7"
+name = "paddle_ocr"
+origin_name = "PaddleOCR"
 
 [output.experiment]
 name = "test-paddle-ocr"
 project_name = "test-paddle-ocr"
+
+[hyperparameters]
+# the test environment has the CPU build of Paddle, see pipelines/paddle_ocr/pyproject.toml
+device = "cpu"
+"bbox/epoch" = 1
+"text/epoch" = 1

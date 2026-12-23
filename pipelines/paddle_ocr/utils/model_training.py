@@ -1,11 +1,13 @@
 import os
 import subprocess
+import sys
 
 from picsellia import Experiment
 from picsellia.sdk.log import LogType
 from picsellia_cv_engine.core.models import Model
 
 from .model import (
+    PADDLE_OCR_REPO_PATH,
     PaddleOCRModelCollection,
 )
 
@@ -49,15 +51,12 @@ def extract_and_log_metrics(log_line: str) -> dict[str, str | int | float]:
 
 def handle_training_failure(process: subprocess.Popen):
     """
-    Handles training failure by printing error messages from the training process.
+    Handles training failure. The errors were already printed with the training output.
 
     Args:
         process (subprocess.Popen): The process object running the training command.
     """
-    print("Training failed with errors")
-    if process.stderr:
-        errors = process.stderr.read()
-        print(errors)
+    print(f"Training failed with exit code {process.returncode}")
 
 
 class PaddleOCRModelTrainer:
@@ -101,16 +100,17 @@ class PaddleOCRModelTrainer:
             )
 
         command = [
-            "python3.10",
-            "paddle_ocr/PaddleOCR/tools/train.py",
+            sys.executable,
+            os.path.join(PADDLE_OCR_REPO_PATH, "tools", "train.py"),
             "-c",
             config_path,
         ]
 
         current_pythonpath = os.environ.get("PYTHONPATH", "")
         os.environ["PYTHONPATH"] = f".:{current_pythonpath}"
+        # stderr goes with stdout: an unread pipe would block the training once full
         process = subprocess.Popen(
-            command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+            command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
         )
 
         try:

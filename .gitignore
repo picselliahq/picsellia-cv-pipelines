@@ -175,4 +175,7 @@ cython_debug/
 # Folders specific to processing or training runs
 
 pipelines/**/runs/
+
+# Cloned by pipelines/paddle_ocr/setup.sh
+pipelines/paddle_ocr/PaddleOCR/
 .DS_Store
