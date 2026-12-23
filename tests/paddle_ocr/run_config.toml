@@ -7,12 +7,10 @@ type = "TRAINING"
 organization_name = "test-account"
 env = "STAGING"
 
-# OBJECT_DETECTION dataset version also used by tests/rt_detr/training. Its rectangles have
-# no transcription (there is no OCR dataset in this organization), so the label names are used
-# as text: this only checks that the
-# pipeline runs, not that it learns to read
+# "FinTech - Identity Documents OCR", version "test": 150 mock identity documents of MIDV-2020
+# (CC BY-SA 2.5). Every rectangle is a text field and has its transcription
 [input.train_dataset_version]
-id = "01892b88-8dac-7664-96ee-16d05aa599c9"
+id = "01a2a27c-3aa8-770f-a57f-0b2e237be115"
 
 [input.model_version]
 name = "paddle_ocr"

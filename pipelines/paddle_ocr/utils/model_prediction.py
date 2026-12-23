@@ -165,7 +165,6 @@ class PaddleOCRModelCollectionPredictor(
             labels = [
                 PicselliaLabel(dataset.dataset_version.get_or_create_label("text"))
                 for _ in texts
-                for _ in texts
             ]
 
             processed_prediction = PicselliaOCRPrediction(
