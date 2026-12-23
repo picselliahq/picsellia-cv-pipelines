@@ -63,11 +63,13 @@ SEGMENTATION dataset versions, attached with these aliases:
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/maskrcnn/training/README.md
 '''
 tags = ["mask-rcnn", "segmentation"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "Mask-RCNN"
 description = "Mask R-CNN instance segmentation (torchvision), trained on polygons."
 tags = ["mask-rcnn", "segmentation"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

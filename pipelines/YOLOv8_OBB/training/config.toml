@@ -64,11 +64,13 @@ The other Ultralytics training and augmentation parameters are available too.
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/YOLOv8_OBB/training/README.md
 '''
 tags = ["yolov8", "object-detection", "obb"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "YOLOv8-OBB"
 description = "YOLOv8 oriented bounding box detectors (Ultralytics)."
 tags = ["yolov8", "object-detection", "obb"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

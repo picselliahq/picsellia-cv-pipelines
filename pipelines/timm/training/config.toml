@@ -39,6 +39,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "resnet"]
+thumbnail = "assets/resnet18.png"
 
 [[model_versions]]
 name = "resnet50"
@@ -63,6 +64,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "resnet"]
+thumbnail = "assets/resnet50.png"
 
 [[model_versions]]
 name = "resnext50_32x4d"
@@ -87,6 +89,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "resnext"]
+thumbnail = "assets/resnext50_32x4d.png"
 
 [[model_versions]]
 name = "convnext_tiny"
@@ -111,6 +114,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "convnext"]
+thumbnail = "assets/convnext_tiny.png"
 
 [[model_versions]]
 name = "convnext_small"
@@ -135,6 +139,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "convnext"]
+thumbnail = "assets/convnext_small.png"
 
 [[model_versions]]
 name = "convnext_base"
@@ -159,6 +164,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "convnext"]
+thumbnail = "assets/convnext_base.png"
 
 [[model_versions]]
 name = "efficientnet_b0"
@@ -183,6 +189,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "efficientnet"]
+thumbnail = "assets/efficientnet_b0.png"
 
 [[model_versions]]
 name = "efficientnet_b3"
@@ -207,6 +214,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "efficientnet"]
+thumbnail = "assets/efficientnet_b3.png"
 
 [[model_versions]]
 name = "tf_efficientnetv2_s"
@@ -231,6 +239,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "efficientnet"]
+thumbnail = "assets/tf_efficientnetv2_s.png"
 
 [[model_versions]]
 name = "mobilenetv3_large_100"
@@ -255,6 +264,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "mobilenet"]
+thumbnail = "assets/mobilenetv3_large_100.png"
 
 [[model_versions]]
 name = "regnety_040"
@@ -279,6 +289,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "regnet"]
+thumbnail = "assets/regnety_040.png"
 
 [[model_versions]]
 name = "vit_small_patch16_224"
@@ -303,6 +314,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "vit"]
+thumbnail = "assets/vit_small_patch16_224.png"
 
 [[model_versions]]
 name = "vit_base_patch16_224"
@@ -327,6 +339,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "vit"]
+thumbnail = "assets/vit_base_patch16_224.png"
 
 [[model_versions]]
 name = "swin_tiny_patch4_window7_224"
@@ -351,6 +364,7 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "swin"]
+thumbnail = "assets/swin_tiny_patch4_window7_224.png"
 
 [[model_versions]]
 name = "deit_small_patch16_224"
@@ -375,12 +389,14 @@ Parameters, outputs and logs: [README](https://github.com/picselliahq/picsellia-
 - Source code: https://github.com/huggingface/pytorch-image-models
 '''
 tags = ["timm", "classification", "deit"]
+thumbnail = "assets/deit_small_patch16_224.png"
 
 # Applied only when deploy creates the model.
 [[models]]
 name = "timm-classification"
 description = "timm image classifiers (single-label), one version per backbone."
 tags = ["timm", "classification"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

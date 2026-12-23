@@ -64,6 +64,7 @@ The Ultralytics augmentation parameters are available too.
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yolov8/fast_training/README.md
 '''
 tags = ["yolov8", "object-detection", "fast-training"]
+thumbnail = "assets/object-detection.png"
 
 [[model_versions]]
 name = "segmentation"
@@ -116,6 +117,7 @@ The Ultralytics augmentation parameters are available too.
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yolov8/fast_training/README.md
 '''
 tags = ["yolov8", "segmentation", "fast-training"]
+thumbnail = "assets/segmentation.png"
 
 [[model_versions]]
 name = "classification"
@@ -168,11 +170,13 @@ The Ultralytics augmentation parameters are available too.
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yolov8/fast_training/README.md
 '''
 tags = ["yolov8", "classification", "fast-training"]
+thumbnail = "assets/classification.png"
 
 [[models]]
 name = "Fast-Training-YoloV8"
 description = "YOLOv8 with a short list of parameters: object detection, segmentation and classification (Ultralytics)."
 tags = ["yolov8", "fast-training"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

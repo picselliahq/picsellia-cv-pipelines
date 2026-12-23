@@ -63,11 +63,13 @@ OBJECT_DETECTION dataset versions, attached with these aliases:
 - Pipeline: https://github.com/picselliahq/picsellia-cv-pipelines/tree/main/pipelines/yoloX/training
 '''
 tags = ["yolox", "object-detection"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "YOLOX"
 description = "YOLOX anchor-free object detection (Megvii)."
 tags = ["yolox", "object-detection"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

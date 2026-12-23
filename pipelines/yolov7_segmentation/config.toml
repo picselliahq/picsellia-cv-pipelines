@@ -63,11 +63,13 @@ Extended documentation: [README](https://github.com/picselliahq/picsellia-cv-pip
 - Paper: https://arxiv.org/abs/2207.02696
 '''
 tags = ["yolov7", "segmentation"]
+thumbnail = "assets/segmentation.png"
 
 [[models]]
 name = "YOLOv7"
 description = "YOLOv7 models."
 tags = ["yolov7"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

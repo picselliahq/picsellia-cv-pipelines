@@ -59,11 +59,13 @@ SEGMENTATION dataset versions, attached with these aliases:
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/sam_2/fine_tuning/README.md
 '''
 tags = ["sam2", "segmentation"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "SAM2"
 description = "Segment Anything Model 2 (Meta AI), fine-tuned on polygons."
 tags = ["sam2", "segmentation"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

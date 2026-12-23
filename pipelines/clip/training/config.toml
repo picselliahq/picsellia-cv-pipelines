@@ -64,11 +64,13 @@ Extended documentation: [README](https://github.com/picselliahq/picsellia-cv-pip
 - Paper: https://arxiv.org/abs/2103.00020
 '''
 tags = ["clip", "vision-language"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "CLIP"
 description = "CLIP image-text models (OpenAI), fine-tuned on generated captions."
 tags = ["clip", "vision-language"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

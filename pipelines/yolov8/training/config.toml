@@ -64,11 +64,13 @@ The Ultralytics augmentation parameters are available too.
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yolov8/training/README.md
 '''
 tags = ["yolov8", "object-detection"]
+thumbnail = "assets/v1.png"
 
 [[models]]
 name = "YOLOV8"
 description = "YOLOv8 object detection (Ultralytics)."
 tags = ["yolov8", "object-detection"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true
