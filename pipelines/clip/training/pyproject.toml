@@ -2,7 +2,7 @@
 name = "training"
 version = "0.1.0"
 description = "CLIP fine-tuning pipeline"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.10"
 
 dependencies = [
     "picsellia-pipelines-cli",
