@@ -1,6 +1,23 @@
 [metadata]
 name = "maskrcnn-mask-training"
 version = "1.0.0"
+description = "Trains Mask R-CNN on MASK dataset versions."
+type = "TRAINING"
+
+[execution]
+pipeline_script = "pipeline.py"
+requirements_file = "pyproject.toml"
+parameters_class = "utils/parameters.py:TrainingHyperParameters"
+
+[docker]
+image_name = "picsellia/training-maskrcnn-mask"
+image_tag = "1.0.0"
+
+[model_version]
+name = "v1"
+origin_name = "Mask-RCNN-Mask"
+framework = "PYTORCH"
+inference_type = "MASK"
 description = '''
 # Mask R-CNN training for MASK datasets
 
@@ -138,23 +155,21 @@ The evaluations in Picsellia only contain the masks with a score above `score_th
 - A class with no ground truth in the test split gets a metric of 0.
 - With `patience`, only evaluated epochs count: set a `val_map_every` that evaluates often enough.
 - A run that finishes without any detection on the test split logs zero metrics and a warning instead of failing.
+
+## Links
+
+- Model: https://docs.pytorch.org/vision/stable/models/mask_rcnn.html
+- Paper: https://arxiv.org/abs/1703.06870
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/maskrcnn/training_mask/README.md
 '''
-type = "TRAINING"
+tags = ["mask-rcnn", "instance-segmentation", "mask"]
+thumbnail = "assets/v1.png"
 
-[execution]
-pipeline_script = "pipeline.py"
-requirements_file = "pyproject.toml"
-parameters_class = "utils/parameters.py:TrainingHyperParameters"
-
-[docker]
-image_name = "picsellia/training-maskrcnn-mask"
-image_tag = "1.0.0"
-
-[model_version]
-name = "v1"
-origin_name = "Mask-RCNN-Mask"
-framework = "PYTORCH"
-inference_type = "MASK"
+[[models]]
+name = "Mask-RCNN-Mask"
+description = "Mask R-CNN instance segmentation (torchvision), trained on MASK datasets."
+tags = ["mask-rcnn", "instance-segmentation", "mask"]
+thumbnail = "assets/model.png"
 
 [dataset_constraints]
 required = true

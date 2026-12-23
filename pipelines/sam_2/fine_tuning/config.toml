@@ -18,3 +18,72 @@ name = "v1"
 origin_name = "SAM2"
 framework = "PYTORCH"
 inference_type = "SEGMENTATION"
+description = '''
+# SAM 2 fine-tuning
+
+Fine-tunes Meta's Segment Anything Model 2 on datasets annotated with **polygons**, which are converted to masks for the training.
+
+## Requirements
+
+- Datasets annotated with polygons.
+- Two files on the model version: `pretrained-weights` (`sam2.1_hiera_base_plus.pt`) and `config` (`sam2.1_hiera_b+.yaml`). The evaluation always uses the base-plus architecture.
+- A GPU: `device` is `cuda:0` by default.
+
+## Datasets
+
+SEGMENTATION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `3` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `learning_rate` | `0.0001` | Learning rate |
+
+## Outputs
+
+- `model-latest` (PyTorch checkpoint)
+- Training curves
+- Test predictions sent as polygon evaluations. The ground-truth boxes are used as prompts, so the scores measure the masks, not the detection of the objects
+
+## Links
+
+- Source code: https://github.com/facebookresearch/sam2
+- Paper: https://arxiv.org/abs/2408.00714
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/sam_2/fine_tuning/README.md
+'''
+tags = ["sam2", "segmentation"]
+thumbnail = "assets/v1.png"
+
+[[models]]
+name = "SAM2"
+description = "Segment Anything Model 2 (Meta AI), fine-tuned on polygons."
+tags = ["sam2", "segmentation"]
+thumbnail = "assets/model.png"
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One SEGMENTATION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "SEGMENTATION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two SEGMENTATION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "SEGMENTATION dataset version, split into train / val", test = "SEGMENTATION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three SEGMENTATION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "SEGMENTATION training split", val = "SEGMENTATION validation split", test = "SEGMENTATION test split" }

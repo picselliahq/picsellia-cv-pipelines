@@ -18,3 +18,76 @@ name = "v1"
 origin_name = "YOLOX"
 framework = "PYTORCH"
 inference_type = "OBJECT_DETECTION"
+description = '''
+# YOLOX object detection
+
+Trains YOLOX, an anchor-free detector, on datasets annotated with **rectangles**.
+
+## Requirements
+
+- Datasets annotated with rectangles.
+- `pretrained-weights`: a YOLOX COCO checkpoint of the same `architecture`. Without it, the training starts from scratch.
+- A GPU: `device` is `cuda:0` by default.
+
+## Datasets
+
+OBJECT_DETECTION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `architecture` | `yolox-s` | `yolox-nano`, `yolox-tiny`, `yolox-s`, `yolox-m`, `yolox-l` or `yolox-x` |
+| `epochs` | `100` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `learning_rate` | `0.00015625` | Learning rate **per image**: it is multiplied by `batch_size` |
+| `eval_interval` | `5` | Epochs between two validations |
+| `enable_weather_transform` | `false` | Weather augmentations |
+| `transfer_learning` | `false` | Start from `best_ckpt.pth` of the model version |
+
+## Outputs
+
+- `best_ckpt.pth` and `last-epoch-ckpt` (PyTorch), `model-latest` (ONNX)
+- Training curves, `mean_inference_time_ms`
+- Test predictions with a score of at least 0.1, sent as rectangle evaluations
+
+## Links
+
+- Source code: https://github.com/Megvii-BaseDetection/YOLOX
+- Paper: https://arxiv.org/abs/2107.08430
+- Pipeline: https://github.com/picselliahq/picsellia-cv-pipelines/tree/main/pipelines/yoloX/training
+'''
+tags = ["yolox", "object-detection"]
+thumbnail = "assets/v1.png"
+
+[[models]]
+name = "YOLOX"
+description = "YOLOX anchor-free object detection (Megvii)."
+tags = ["yolox", "object-detection"]
+thumbnail = "assets/model.png"
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One OBJECT_DETECTION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two OBJECT_DETECTION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val", test = "OBJECT_DETECTION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three OBJECT_DETECTION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION training split", val = "OBJECT_DETECTION validation split", test = "OBJECT_DETECTION test split" }

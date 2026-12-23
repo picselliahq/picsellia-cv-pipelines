@@ -1,7 +1,7 @@
 [metadata]
 name = "yolov8-training"
 version = "1.0"
-description = "YOLOv8 fine-tuning on your custom dataset"
+description = "Trains YOLOv8 models with Ultralytics."
 type = "TRAINING"
 
 [execution]
@@ -18,3 +18,77 @@ name = "v1"
 origin_name = "YOLOV8"
 framework = "NOT_CONFIGURED"
 inference_type = "OBJECT_DETECTION"
+description = '''
+# YOLOv8 training
+
+Trains a YOLOv8 detector with Ultralytics, then exports it to ONNX.
+
+## Requirements
+
+- Datasets annotated with rectangles.
+- `pretrained-weights`: a YOLOv8 detection checkpoint (`yolov8n.pt` to `yolov8x.pt`).
+- A GPU: `device` is `cuda:0` by default.
+
+## Datasets
+
+OBJECT_DETECTION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `10` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `image_size` | `640` | Input size |
+| `patience` | `100` | Epochs without improvement before stopping |
+| `close_mosaic` | `0` | Last epochs trained without mosaic |
+| `save_period` | `100` | Epochs between two saved checkpoints |
+| `validate` | `false` | Validate during training |
+
+The Ultralytics augmentation parameters are available too.
+
+## Outputs
+
+- `best-model` (PyTorch checkpoint), `model-latest` (ONNX)
+- Training curves and validation metrics
+- Test predictions sent as rectangle evaluations
+
+## Links
+
+- Model: https://docs.ultralytics.com/models/yolov8/
+- Source code: https://github.com/ultralytics/ultralytics
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yolov8/training/README.md
+'''
+tags = ["yolov8", "object-detection"]
+thumbnail = "assets/v1.png"
+
+[[models]]
+name = "YOLOV8"
+description = "YOLOv8 object detection (Ultralytics)."
+tags = ["yolov8", "object-detection"]
+thumbnail = "assets/model.png"
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One OBJECT_DETECTION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two OBJECT_DETECTION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val", test = "OBJECT_DETECTION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three OBJECT_DETECTION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION training split", val = "OBJECT_DETECTION validation split", test = "OBJECT_DETECTION test split" }

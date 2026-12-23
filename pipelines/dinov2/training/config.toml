@@ -1,7 +1,7 @@
 [metadata]
 name = "training"
 version = "1.0.0"
-description = "Training pipeline using DinoV2."
+description = "Fine-tunes DINOv2 for image classification."
 type = "TRAINING"
 
 [execution]
@@ -18,3 +18,77 @@ name = "v1"
 origin_name = "DINOv2"
 framework = "PYTORCH"
 inference_type = "CLASSIFICATION"
+description = '''
+# DINOv2 image classification
+
+Fine-tunes a DINOv2 backbone with a classification head. Only the last `n_blocks` transformer blocks and the head are trained; the size of the bounding box can be added as an extra feature.
+
+## Requirements
+
+- One class per image.
+- Network access to the Hugging Face Hub: the backbone is downloaded at the start.
+- A GPU is recommended.
+
+## Datasets
+
+CLASSIFICATION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `epochs` | `3` | Passes over the training split |
+| `batch_size` | `8` | Images per iteration |
+| `model_name` | `facebook/dinov2-small` | Hugging Face backbone |
+| `n_blocks` | `3` | Transformer blocks trained, from the last one |
+| `patience` | `5` | Epochs without improvement before stopping |
+| `use_bbox_features` | `true` | Add the box width and height to the image features (image size when there is no box) |
+
+Images are resized and cropped to 224 x 224; `image_size` has no effect.
+
+## Outputs
+
+- `model-latest` (PyTorch weights of the best epoch)
+- `train/loss`, `val/loss`, `val/accuracy`, `test/accuracy`
+- Test predictions sent as classification evaluations
+
+## Links
+
+- Model: https://huggingface.co/facebook/dinov2-small
+- Source code: https://github.com/facebookresearch/dinov2
+- Paper: https://arxiv.org/abs/2304.07193
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/dinov2/training/README.md
+'''
+tags = ["dinov2", "classification"]
+thumbnail = "assets/v1.png"
+
+[[models]]
+name = "DINOv2"
+description = "DINOv2 vision transformers (Meta AI), fine-tuned for image classification."
+tags = ["dinov2", "classification"]
+thumbnail = "assets/model.png"
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One CLASSIFICATION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "CLASSIFICATION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two CLASSIFICATION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "CLASSIFICATION dataset version, split into train / val", test = "CLASSIFICATION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three CLASSIFICATION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "CLASSIFICATION training split", val = "CLASSIFICATION validation split", test = "CLASSIFICATION test split" }

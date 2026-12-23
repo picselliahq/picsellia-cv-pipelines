@@ -1,7 +1,7 @@
 [metadata]
 name = "paddle_ocr"
 version = "1.0.14-rc"
-description = "This pipeline processes data for X."
+description = "Trains PaddleOCR text detection and recognition models."
 type = "TRAINING"
 
 [execution]
@@ -18,3 +18,74 @@ name = "paddle_ocr"
 origin_name = "PaddleOCR"
 framework = "NOT_CONFIGURED"
 inference_type = "OBJECT_DETECTION"
+description = '''
+# PaddleOCR text detection and recognition
+
+Trains two PaddleOCR models one after the other: a text detector (`bbox`) that finds the text areas, and a text recognizer (`text`) that reads them.
+
+## Requirements
+
+- Rectangles around the text, with the transcription in the text of each annotation.
+- Four files on the model version: `bbox-pretrained-model`, `bbox-config`, `text-pretrained-model` and `text-config`.
+- A GPU: `device` is `cuda:0` by default.
+
+## Datasets
+
+OBJECT_DETECTION dataset versions, attached with these aliases:
+
+- `train`: split into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)
+- `train`, `test`: `train` is split into train / val (80 % / 20 %)
+- `train`, `val`, `test`: each one is used as it is
+
+## Main parameters
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `bbox/epoch` | `100` | Epochs of the text detector |
+| `text/epoch` | `100` | Epochs of the text recognizer |
+| `bbox/batch_size` | `8` | Batch size of the detector |
+| `text/batch_size` | `8` | Batch size of the recognizer |
+| `bbox/learning_rate` | `0.001` | Learning rate of the detector |
+| `text/learning_rate` | `0.001` | Learning rate of the recognizer |
+| `max_text_length` | `25` | Longest text the recognizer can read |
+
+## Outputs
+
+- `bbox-model-latest` and `text-model-latest` (exported Paddle models)
+- Training curves under `bbox-model/` and `text-model/`
+- Test predictions sent as evaluations
+
+## Links
+
+- Source code: https://github.com/PaddlePaddle/PaddleOCR
+- README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/paddle_ocr/README.md
+'''
+tags = ["paddleocr", "ocr", "object-detection"]
+thumbnail = "assets/paddle_ocr.png"
+
+[[models]]
+name = "PaddleOCR"
+description = "PaddleOCR text detection and recognition."
+tags = ["paddleocr", "ocr", "object-detection"]
+thumbnail = "assets/model.png"
+
+[dataset_constraints]
+required = true
+
+[[dataset_constraints.groups]]
+name = "1 dataset"
+description = "One OBJECT_DETECTION dataset version, split at random into train / val / test (80 % / 10 % / 10 % with the default `train_set_split_ratio`)."
+aliases = ["train"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val / test" }
+
+[[dataset_constraints.groups]]
+name = "2 datasets"
+description = "Two OBJECT_DETECTION dataset versions. `train` is split into train / val (80 % / 20 % with the default `train_set_split_ratio`); `test` is used as it is."
+aliases = ["train", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION dataset version, split into train / val", test = "OBJECT_DETECTION dataset version, used as it is" }
+
+[[dataset_constraints.groups]]
+name = "3 datasets"
+description = "Three OBJECT_DETECTION dataset versions, each used as it is."
+aliases = ["train", "val", "test"]
+alias_descriptions = { train = "OBJECT_DETECTION training split", val = "OBJECT_DETECTION validation split", test = "OBJECT_DETECTION test split" }
