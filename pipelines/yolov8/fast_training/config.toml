@@ -116,7 +116,7 @@ The Ultralytics augmentation parameters are available too.
 - Source code: https://github.com/ultralytics/ultralytics
 - README: https://github.com/picselliahq/picsellia-cv-pipelines/blob/main/pipelines/yolov8/fast_training/README.md
 '''
-tags = ["yolov8", "segmentation", "fast-training"]
+tags = ["yolov8", "instance-segmentation", "fast-training"]
 thumbnail = "assets/segmentation.png"
 
 [[model_versions]]

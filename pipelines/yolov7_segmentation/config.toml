@@ -62,7 +62,7 @@ Extended documentation: [README](https://github.com/picselliahq/picsellia-cv-pip
 - Source code: https://github.com/WongKinYiu/yolov7
 - Paper: https://arxiv.org/abs/2207.02696
 '''
-tags = ["yolov7", "segmentation"]
+tags = ["yolov7", "instance-segmentation"]
 thumbnail = "assets/segmentation.png"
 
 [[models]]
