@@ -18,6 +18,11 @@ dev = [
     "pre-commit>=4.2.0"
 ]
 
+# Temporary: exact tag names on deploy (picselliahq/picsellia-pipelines-cli#52).
+# Remove once a CLI release includes it
+[tool.uv.sources]
+picsellia-pipelines-cli = { git = "https://github.com/picselliahq/picsellia-pipelines-cli", rev = "4c857952cb6a52d40ec942926432aa470957ce52" }
+
 [tool.ruff.lint]
 select = [
     "E",  # pycodestyle errors
