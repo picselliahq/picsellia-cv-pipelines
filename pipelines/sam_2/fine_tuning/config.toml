@@ -21,7 +21,7 @@ inference_type = "SEGMENTATION"
 description = '''
 # SAM 2 fine-tuning
 
-Fine-tunes Meta's Segment Anything Model 2 on datasets annotated with **polygons**, which are converted to masks for the training.
+Fine-tunes Segment Anything Model 2 (Meta AI) on datasets annotated with **polygons**, which are converted to masks for the training.
 
 ## Requirements
 
