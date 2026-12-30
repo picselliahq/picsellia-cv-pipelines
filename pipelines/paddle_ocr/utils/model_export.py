@@ -1,6 +1,7 @@
 import logging
 import os
 import subprocess
+import sys
 from typing import Any
 
 import yaml
@@ -8,7 +9,7 @@ from picsellia import Experiment
 from picsellia_cv_engine.core.models import Model
 from picsellia_cv_engine.core.services.model.export.model_exporter import ModelExporter
 
-from .model import PaddleOCRModelCollection
+from .model import PADDLE_OCR_REPO_PATH, PaddleOCRModelCollection
 
 logger = logging.getLogger(__name__)
 
@@ -102,8 +103,8 @@ class PaddleOCRModelExporter(ModelExporter):
         if not self.model.config_path:
             raise ValueError("No configuration file path found in model")
         command = [
-            "python3.10",
-            "paddle_ocr/PaddleOCR/tools/export_model.py",
+            sys.executable,
+            os.path.join(PADDLE_OCR_REPO_PATH, "tools", "export_model.py"),
             "-c",
             self.model.config_path,
         ]
@@ -114,12 +115,10 @@ class PaddleOCRModelExporter(ModelExporter):
             command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
         )
 
-        process.wait()
+        _, errors = process.communicate()
         if process.returncode != 0:
             logger.error("Export failed with errors")
-            if process.stderr:
-                errors = process.stderr.read()
-                logger.error(errors)
+            logger.error(errors)
 
         # Restore original PYTHONPATH
         os.environ["PYTHONPATH"] = self.current_pythonpath

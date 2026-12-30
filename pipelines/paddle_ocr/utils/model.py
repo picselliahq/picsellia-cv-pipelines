@@ -1,4 +1,11 @@
+import os
+
 from picsellia_cv_engine.core.models import Model, ModelCollection
+
+# Cloned next to pipeline.py, by the Dockerfile or by setup.sh
+PADDLE_OCR_REPO_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "PaddleOCR"
+)
 
 
 class PaddleOCRModelCollection(ModelCollection):

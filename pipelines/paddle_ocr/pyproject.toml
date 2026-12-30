@@ -23,7 +23,15 @@ dependencies = [
     "beautifulsoup4==4.12.3",
     "tqdm",
     "requests",
+    # imported by paddle, which does not declare it
+    "setuptools<81",
+    # paddle itself is not here: the Dockerfile installs the GPU build made for the CUDA
+    # version of its base image, and the dev group below brings the CPU build
 ]
+
+[dependency-groups]
+# installed by default by `uv sync`, so by `pxl-pipeline test`
+dev = ["paddlepaddle==2.6.2"]
 
 [tool.uv.sources]
 picsellia-cv-engine = { git = "https://github.com/picselliahq/picsellia-cv-engine.git", rev = "main" }
